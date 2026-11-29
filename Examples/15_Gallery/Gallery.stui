@@ -1,0 +1,396 @@
+{
+  "format": 1,
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "boxLabel",
+            "kind": "Label",
+            "props": {
+              "frame": [12, 12, 200, 16],
+              "text": "Inside a box"
+            }
+          },
+          {
+            "id": "boxCheck",
+            "kind": "Checkbox",
+            "props": {
+              "checked": true,
+              "frame": [12, 40, 200, 18],
+              "title": "Option in box"
+            }
+          }
+        ],
+        "id": "box",
+        "kind": "Box",
+        "props": {
+          "frame": [20, 20, 240, 130],
+          "title": "Box"
+        }
+      },
+      {
+        "children": [
+          {
+            "id": "viewLabel",
+            "kind": "Label",
+            "props": {
+              "frame": [10, 10, 220, 16],
+              "text": "View with a background colour",
+              "textColor": "secondaryLabelColor"
+            }
+          }
+        ],
+        "id": "view",
+        "kind": "View",
+        "props": {
+          "backgroundColor": "#FFD60A33",
+          "frame": [20, 162, 240, 70]
+        }
+      },
+      {
+        "children": [
+          {
+            "id": "stackLabel",
+            "kind": "Label",
+            "props": {
+              "frame": [0, 0, 200, 16],
+              "text": "Stack view"
+            }
+          },
+          {
+            "id": "stackButton",
+            "kind": "Button",
+            "props": {
+              "frame": [0, 0, 100, 32],
+              "title": "Stacked"
+            }
+          },
+          {
+            "id": "stackCheck",
+            "kind": "Checkbox",
+            "props": {
+              "frame": [0, 0, 160, 18],
+              "title": "Stacked checkbox"
+            }
+          }
+        ],
+        "id": "stack",
+        "kind": "StackView",
+        "props": {
+          "frame": [20, 244, 240, 110],
+          "insets": [6, 6, 6, 6],
+          "spacing": 6
+        }
+      },
+      {
+        "children": [
+          {
+            "id": "scrollLabel1",
+            "kind": "Label",
+            "props": {
+              "frame": [10, 10, 200, 16],
+              "text": "Scroll view content"
+            }
+          },
+          {
+            "id": "scrollLabel2",
+            "kind": "Label",
+            "props": {
+              "frame": [10, 260, 200, 16],
+              "text": "… more below"
+            }
+          }
+        ],
+        "id": "scroll",
+        "kind": "ScrollView",
+        "props": {
+          "contentSize": [220, 300],
+          "frame": [20, 366, 240, 120]
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "tabButton",
+                "kind": "Button",
+                "props": {
+                  "frame": [16, 16, 120, 32],
+                  "title": "In a tab"
+                }
+              }
+            ],
+            "id": "tab",
+            "kind": "Tab",
+            "props": {
+              "title": "Controls"
+            }
+          },
+          {
+            "children": [
+              {
+                "id": "tabLabel",
+                "kind": "Label",
+                "props": {
+                  "frame": [16, 16, 160, 16],
+                  "text": "Second tab"
+                }
+              }
+            ],
+            "id": "tab2",
+            "kind": "Tab",
+            "props": {
+              "title": "Info"
+            }
+          }
+        ],
+        "id": "tabs",
+        "kind": "TabView",
+        "props": {
+          "frame": [20, 498, 240, 200]
+        }
+      },
+      {
+        "id": "label",
+        "kind": "Label",
+        "props": {
+          "font": {
+            "size": 13,
+            "weight": "bold"
+          },
+          "frame": [280, 20, 240, 16],
+          "text": "Label"
+        }
+      },
+      {
+        "id": "textField",
+        "kind": "TextField",
+        "props": {
+          "frame": [280, 46, 240, 21],
+          "text": "Text field"
+        }
+      },
+      {
+        "id": "secure",
+        "kind": "SecureTextField",
+        "props": {
+          "frame": [280, 76, 240, 21],
+          "text": "secret"
+        }
+      },
+      {
+        "id": "search",
+        "kind": "SearchField",
+        "props": {
+          "frame": [280, 106, 240, 22]
+        }
+      },
+      {
+        "id": "combo",
+        "kind": "ComboBox",
+        "props": {
+          "frame": [280, 138, 240, 26],
+          "text": "Item 1"
+        }
+      },
+      {
+        "id": "textView",
+        "kind": "TextView",
+        "props": {
+          "frame": [280, 174, 240, 100],
+          "text": "A multi-line text view.\nIt scrolls."
+        }
+      },
+      {
+        "id": "table",
+        "kind": "TableView",
+        "props": {
+          "columns": ["Name", "Value"],
+          "frame": [280, 288, 240, 150]
+        }
+      },
+      {
+        "id": "image",
+        "kind": "ImageView",
+        "props": {
+          "frame": [280, 452, 64, 64],
+          "symbol": "star.circle.fill",
+          "tint": "systemOrangeColor"
+        }
+      },
+      {
+        "id": "separator",
+        "kind": "Separator",
+        "props": {
+          "frame": [280, 530, 240, 5]
+        }
+      },
+      {
+        "id": "custom",
+        "kind": "CustomView",
+        "props": {
+          "className": "NSBox",
+          "frame": [280, 548, 120, 80]
+        }
+      },
+      {
+        "id": "button",
+        "kind": "Button",
+        "props": {
+          "frame": [540, 20, 120, 32],
+          "title": "Button"
+        }
+      },
+      {
+        "id": "checkbox",
+        "kind": "Checkbox",
+        "props": {
+          "checked": true,
+          "frame": [540, 60, 200, 18],
+          "title": "Checkbox"
+        }
+      },
+      {
+        "id": "radio1",
+        "kind": "RadioButton",
+        "props": {
+          "checked": true,
+          "frame": [540, 86, 200, 18],
+          "title": "Radio one"
+        }
+      },
+      {
+        "id": "radio2",
+        "kind": "RadioButton",
+        "props": {
+          "frame": [540, 108, 200, 18],
+          "title": "Radio two"
+        }
+      },
+      {
+        "id": "switch",
+        "kind": "Switch",
+        "props": {
+          "frame": [540, 136, 40, 24],
+          "on": true
+        }
+      },
+      {
+        "id": "popup",
+        "kind": "PopUpButton",
+        "props": {
+          "frame": [540, 170, 160, 25]
+        }
+      },
+      {
+        "id": "segments",
+        "kind": "SegmentedControl",
+        "props": {
+          "frame": [540, 206, 200, 24]
+        }
+      },
+      {
+        "id": "colorWell",
+        "kind": "ColorWell",
+        "props": {
+          "frame": [540, 240, 44, 24]
+        }
+      },
+      {
+        "id": "slider",
+        "kind": "Slider",
+        "props": {
+          "frame": [540, 280, 200, 24],
+          "tickMarks": 5
+        }
+      },
+      {
+        "id": "stepper",
+        "kind": "Stepper",
+        "props": {
+          "frame": [540, 312, 19, 28],
+          "value": 3
+        }
+      },
+      {
+        "id": "progress",
+        "kind": "ProgressBar",
+        "props": {
+          "frame": [540, 352, 200, 20],
+          "value": 60
+        }
+      },
+      {
+        "id": "spinner",
+        "kind": "Spinner",
+        "props": {
+          "frame": [540, 384, 32, 32]
+        }
+      },
+      {
+        "id": "level",
+        "kind": "LevelIndicator",
+        "props": {
+          "frame": [540, 428, 200, 18],
+          "value": 4
+        }
+      },
+      {
+        "id": "date",
+        "kind": "DatePicker",
+        "props": {
+          "frame": [540, 456, 160, 28]
+        }
+      },
+      {
+        "children": [
+          {
+            "id": "searchBar",
+            "kind": "SearchBar",
+            "props": {
+              "frame": [12, 10, 210, 24]
+            }
+          },
+          {
+            "id": "placeholderText",
+            "kind": "PlaceholderTextView",
+            "props": {
+              "frame": [12, 44, 210, 90]
+            }
+          },
+          {
+            "id": "activity",
+            "kind": "ActivityIndicator",
+            "props": {
+              "frame": [12, 146, 32, 32],
+              "style": "regular"
+            }
+          },
+          {
+            "id": "pathControl",
+            "kind": "PathControl",
+            "props": {
+              "frame": [12, 190, 210, 24],
+              "path": "/Applications"
+            }
+          }
+        ],
+        "id": "swiftuix",
+        "kind": "Box",
+        "props": {
+          "frame": [780, 20, 240, 330],
+          "title": "SwiftUIX"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [600, 400],
+      "size": [1040, 720],
+      "title": "s-talk Gallery"
+    }
+  }
+}

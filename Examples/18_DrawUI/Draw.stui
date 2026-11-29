@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "owner": "DrawController",
+  "root": {
+    "children": [
+      {
+        "id": "canvas",
+        "kind": "CustomView",
+        "outlet": "canvas",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "className": "DotView",
+          "frame": [0, 0, 360, 220]
+        }
+      },
+      {
+        "action": "colorChanged:",
+        "id": "colorPopup",
+        "kind": "PopUpButton",
+        "outlet": "colorPopup",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [12, 230, 110, 25],
+          "items": ["Teal", "Indigo", "Orange"]
+        }
+      },
+      {
+        "action": "undoButtonClicked:",
+        "id": "undoButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [174, 226, 84, 32],
+          "title": "Undo"
+        }
+      },
+      {
+        "action": "clearButtonClicked:",
+        "id": "clearButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [264, 226, 84, 32],
+          "title": "Clear"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [300, 160],
+      "size": [360, 266],
+      "title": "Draw UI"
+    }
+  }
+}

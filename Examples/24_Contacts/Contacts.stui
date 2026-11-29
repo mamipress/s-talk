@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "owner": "ContactsController",
+  "root": {
+    "children": [
+      {
+        "action": "searchFieldChanged:",
+        "events": {
+          "changed": "searchFieldChanged:"
+        },
+        "id": "searchField",
+        "kind": "SearchField",
+        "outlet": "searchField",
+        "props": {
+          "frame": [12, 12, 288, 24],
+          "placeholder": "Search"
+        }
+      },
+      {
+        "events": {
+          "selectionChanged": "tableSelectionChanged:"
+        },
+        "id": "table",
+        "kind": "TableView",
+        "outlet": "table",
+        "props": {
+          "anchors": ["left", "top", "bottom"],
+          "columns": ["Name", "Email"],
+          "frame": [12, 46, 288, 338]
+        }
+      },
+      {
+        "action": "addButtonClicked:",
+        "id": "addButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [12, 396, 36, 28],
+          "title": "+"
+        }
+      },
+      {
+        "action": "deleteButtonClicked:",
+        "id": "deleteButton",
+        "kind": "Button",
+        "outlet": "deleteButton",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [52, 396, 36, 28],
+          "title": "−"
+        }
+      },
+      {
+        "id": "countLabel",
+        "kind": "Label",
+        "outlet": "countLabel",
+        "props": {
+          "alignment": "right",
+          "anchors": ["left", "bottom"],
+          "frame": [100, 402, 200, 17],
+          "text": "0 / 0",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "id": "divider",
+        "kind": "Separator",
+        "props": {
+          "anchors": ["left", "top", "bottom"],
+          "frame": [311, 0, 1, 440]
+        }
+      },
+      {
+        "id": "nameLabel",
+        "kind": "Label",
+        "props": {
+          "alignment": "right",
+          "frame": [316, 17, 64, 17],
+          "text": "Name",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "action": "detailFieldEntered:",
+        "id": "nameField",
+        "kind": "TextField",
+        "outlet": "nameField",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "frame": [388, 14, 320, 22]
+        }
+      },
+      {
+        "id": "emailLabel",
+        "kind": "Label",
+        "props": {
+          "alignment": "right",
+          "frame": [316, 51, 64, 17],
+          "text": "Email",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "action": "detailFieldEntered:",
+        "id": "emailField",
+        "kind": "TextField",
+        "outlet": "emailField",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "frame": [388, 48, 320, 22]
+        }
+      },
+      {
+        "id": "phoneLabel",
+        "kind": "Label",
+        "props": {
+          "alignment": "right",
+          "frame": [316, 85, 64, 17],
+          "text": "Phone",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "action": "detailFieldEntered:",
+        "id": "phoneField",
+        "kind": "TextField",
+        "outlet": "phoneField",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "frame": [388, 82, 320, 22]
+        }
+      },
+      {
+        "id": "noteLabel",
+        "kind": "Label",
+        "props": {
+          "alignment": "right",
+          "frame": [316, 119, 64, 17],
+          "text": "Note",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "id": "noteView",
+        "kind": "TextView",
+        "outlet": "noteView",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "frame": [388, 116, 320, 268]
+        }
+      },
+      {
+        "action": "saveButtonClicked:",
+        "id": "saveButton",
+        "kind": "Button",
+        "outlet": "saveButton",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [620, 396, 88, 28],
+          "title": "Save"
+        }
+      }
+    ],
+    "events": {
+      "closed": "windowClosed:"
+    },
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [600, 300],
+      "size": [720, 440],
+      "title": "Contacts"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "owner": "NotebookController",
+  "root": {
+    "children": [
+      {
+        "action": "newButtonClicked:",
+        "id": "newButton",
+        "kind": "Button",
+        "props": {
+          "frame": [12, 10, 80, 28],
+          "title": "New"
+        }
+      },
+      {
+        "action": "openButtonClicked:",
+        "id": "openButton",
+        "kind": "Button",
+        "props": {
+          "frame": [100, 10, 80, 28],
+          "title": "Open…"
+        }
+      },
+      {
+        "action": "saveButtonClicked:",
+        "id": "saveButton",
+        "kind": "Button",
+        "props": {
+          "frame": [188, 10, 80, 28],
+          "title": "Save"
+        }
+      },
+      {
+        "action": "saveAsButtonClicked:",
+        "id": "saveAsButton",
+        "kind": "Button",
+        "props": {
+          "frame": [276, 10, 96, 28],
+          "title": "Save As…"
+        }
+      },
+      {
+        "action": "recentPopUpClicked:",
+        "id": "recentPopUp",
+        "kind": "PopUpButton",
+        "outlet": "recentPopUp",
+        "props": {
+          "anchors": ["top", "right"],
+          "frame": [468, 11, 220, 25],
+          "items": ["Open Recent"]
+        }
+      },
+      {
+        "events": {
+          "selectionChanged": "tableSelectionChanged:"
+        },
+        "id": "table",
+        "kind": "TableView",
+        "outlet": "table",
+        "props": {
+          "anchors": ["left", "top", "bottom"],
+          "columns": ["Title", "Modified"],
+          "frame": [12, 48, 260, 300]
+        }
+      },
+      {
+        "action": "addButtonClicked:",
+        "id": "addButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [12, 354, 110, 28],
+          "title": "Add Memo"
+        }
+      },
+      {
+        "action": "deleteButtonClicked:",
+        "id": "deleteButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [128, 354, 110, 28],
+          "title": "Delete Memo"
+        }
+      },
+      {
+        "events": {
+          "changed": "titleFieldChanged:"
+        },
+        "id": "titleField",
+        "kind": "TextField",
+        "outlet": "titleField",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "font": {
+            "size": 14,
+            "weight": "semibold"
+          },
+          "frame": [284, 48, 404, 26],
+          "placeholder": "Title"
+        }
+      },
+      {
+        "events": {
+          "changed": "bodyViewChanged:"
+        },
+        "id": "bodyView",
+        "kind": "TextView",
+        "outlet": "bodyView",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "font": {
+            "size": 14,
+            "weight": "regular"
+          },
+          "frame": [284, 82, 404, 266]
+        }
+      },
+      {
+        "id": "sizeLabel",
+        "kind": "Label",
+        "outlet": "sizeLabel",
+        "props": {
+          "alignment": "right",
+          "anchors": ["right", "bottom"],
+          "frame": [540, 360, 120, 16],
+          "text": "Text size: 14"
+        }
+      },
+      {
+        "action": "sizeStepperClicked:",
+        "id": "sizeStepper",
+        "kind": "Stepper",
+        "outlet": "sizeStepper",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [668, 354, 19, 28],
+          "maxValue": 28,
+          "minValue": 10,
+          "value": 14
+        }
+      },
+      {
+        "id": "statusLabel",
+        "kind": "Label",
+        "outlet": "statusLabel",
+        "props": {
+          "anchors": ["left", "right", "bottom"],
+          "font": {
+            "size": 11,
+            "weight": "regular"
+          },
+          "frame": [12, 396, 676, 16],
+          "text": "Not saved yet",
+          "textColor": "secondaryLabelColor"
+        }
+      }
+    ],
+    "events": {
+      "closed": "windowClosed:"
+    },
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [560, 300],
+      "size": [700, 420],
+      "title": "Untitled"
+    }
+  }
+}

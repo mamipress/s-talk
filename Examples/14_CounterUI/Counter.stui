@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "owner": "CounterController",
+  "root": {
+    "children": [
+      {
+        "id": "countLabel",
+        "kind": "Label",
+        "outlet": "countLabel",
+        "props": {
+          "alignment": "center",
+          "anchors": ["left", "top", "right"],
+          "font": {
+            "size": 36,
+            "weight": "semibold"
+          },
+          "frame": [20, 24, 280, 44],
+          "text": "0"
+        }
+      },
+      {
+        "action": "incrementButtonClicked:",
+        "id": "incrementButton",
+        "kind": "Button",
+        "props": {
+          "frame": [20, 96, 130, 32],
+          "key": "return",
+          "title": "+1"
+        }
+      },
+      {
+        "action": "resetButtonClicked:",
+        "id": "resetButton",
+        "kind": "Button",
+        "props": {
+          "frame": [170, 96, 130, 32],
+          "title": "Reset"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "resizable": false,
+      "size": [320, 150],
+      "title": "Counter"
+    }
+  }
+}

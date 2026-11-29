@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "root": {
+    "children": [
+      {
+        "id": "label",
+        "kind": "Label",
+        "props": {
+          "alignment": "center",
+          "font": {
+            "size": 20,
+            "weight": "semibold"
+          },
+          "frame": [20, 20, 280, 28],
+          "text": "Hello, builder",
+          "textColor": "systemBlueColor"
+        }
+      },
+      {
+        "id": "button",
+        "kind": "Button",
+        "props": {
+          "frame": [112, 104, 96, 32],
+          "title": "OK"
+        }
+      },
+      {
+        "id": "slider",
+        "kind": "Slider",
+        "props": {
+          "frame": [20, 64, 280, 24]
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "size": [320, 160],
+      "title": "Hello"
+    }
+  }
+}

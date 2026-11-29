@@ -1,0 +1,21 @@
+// Settings of the "App" target: an application made from an s-talk project.
+// Edit these five lines, then build the App scheme in Xcode (Product > Build, or Product > Archive to distribute).
+
+// The name shown in the menu bar, the Dock and the Finder.
+APP_NAME = Memo
+
+// A unique identifier of your own, in reverse-DNS form. (xcconfig files treat // as a comment, so no URLs here.)
+PRODUCT_BUNDLE_IDENTIFIER = com.mamipress.s-talk.examples.Memo
+
+// The project directory (*.st, main.st, *.stui). A relative path starts from Packaging/Xcode.
+STALK_PROJECT = ../../Examples/20_Memo
+
+// The icon: an .icns file, or a square .png (1024 x 1024 is best).
+STALK_ICON = ../Resources/app-default.icns
+
+// Version (shown in About) and build number.
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+
+// true: the application quits when its last window closes. false: it keeps running.
+STALK_QUIT_WHEN_LAST_WINDOW_CLOSES = true

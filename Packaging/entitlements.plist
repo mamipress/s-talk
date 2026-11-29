@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements of applications made with s-talk (and of the STalkRunner inside the IDE).
+     None are needed: blocks and method IMPs use libffi's and the ObjC runtime's prebuilt trampolines (no JIT,
+     no writable+executable memory), and system libraries pass library validation.
+     An application that loads its own or third-party dylibs/frameworks with `sys import:` needs
+     com.apple.security.cs.disable-library-validation: pass a copy of entitlements-ide.plist with the entitlements option of make-app.sh. -->
+<plist version="1.0">
+<dict>
+</dict>
+</plist>

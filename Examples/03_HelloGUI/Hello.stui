@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "owner": "HelloController",
+  "root": {
+    "children": [
+      {
+        "id": "greetingLabel",
+        "kind": "Label",
+        "outlet": "greetingLabel",
+        "props": {
+          "font": {
+            "size": 24,
+            "weight": "regular"
+          },
+          "frame": [20, 20, 280, 32],
+          "text": "Hello, world"
+        }
+      },
+      {
+        "action": "greetButtonClicked:",
+        "id": "greetButton",
+        "kind": "Button",
+        "props": {
+          "frame": [20, 72, 160, 32],
+          "title": "あいさつを変える"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "size": [320, 124],
+      "title": "Hello"
+    }
+  }
+}

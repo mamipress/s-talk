@@ -1,0 +1,32 @@
+NSView subclass: DrawView [
+    "Fills itself with a colour (drawRect:)
+     and draws a dot where the mouse went down (mouseDown:)."
+    | color dots |
+
+    initWithFrame: frame [
+        super initWithFrame: frame.
+        color := NSColor systemTealColor.
+        dots := NSMutableArray new.
+        ^ self
+    ]
+
+    drawRect: dirtyRect [
+        color setFill.
+        NSBezierPath fillRect: self bounds.
+        NSColor whiteColor setFill.
+        dots do: [:p |
+            (NSBezierPath bezierPathWithOvalInRect:
+                ((p x - 6) @ (p y - 6) extent: 12 @ 12)) fill]
+    ]
+
+    mouseDown: event [
+        dots add: (self convertPoint: event locationInWindow fromView: nil).
+        self setNeedsDisplay: true
+    ]
+
+    acceptsFirstMouse: event [ ^ true ]
+
+    color: aColor [ color := aColor. self setNeedsDisplay: true ]
+    clear [ dots removeAllObjects. self setNeedsDisplay: true ]
+    dots [ ^ dots ]
+]

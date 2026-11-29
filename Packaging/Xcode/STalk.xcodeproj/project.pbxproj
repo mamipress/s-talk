@@ -1,0 +1,404 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00C2B6D097B335D653E011DE = {isa = PBXBuildFile; fileRef = DE8B01AFEC0D55CBAF964F57; };
+		02A70083AF194C9E0AC78334 = {isa = PBXBuildFile; fileRef = 0CC319434106BA472B48BD30; };
+		06895FE3D773C922B3033150 = {isa = PBXBuildFile; fileRef = 7D89D048108DE1F284813031; };
+		08573E422B3B5E0CD4E0DEE2 = {isa = PBXBuildFile; fileRef = B750A5DB6D9BF8EBC378E477; };
+		0A219803B4EFA8C8F4341677 = {isa = PBXBuildFile; fileRef = C703F197949F7A5AF73BB742; };
+		1019D9E1BFD581FB185C18F0 = {isa = PBXBuildFile; fileRef = EFE19D59F23F56F4C1520F58; };
+		1291970EAC93F1801AD467F5 = {isa = PBXBuildFile; fileRef = AB1B109E1A5AB42425BB1741; };
+		15DCC505D90A0CDF3C23CCAC = {isa = PBXBuildFile; fileRef = AB1B109E1A5AB42425BB1741; };
+		162D56BA7BBB752B74910235 = {isa = PBXBuildFile; fileRef = 9D3D7167889BBC76F5D19CA8; };
+		2A2901D920C6BE192D28AD9B = {isa = PBXBuildFile; fileRef = F91A55917A02E32AE8A4E7AD; };
+		2B9898B7F550C823B14E4336 = {isa = PBXBuildFile; productRef = 1C2F7DC447B8012EB258990E; };
+		2FE754700E28C0B5ED69E606 = {isa = PBXBuildFile; fileRef = 3A3F4F6106573C83B7F49350; };
+		3B269165F8225AC10595F611 = {isa = PBXBuildFile; productRef = 239ED463DC81D63251D3486A; };
+		3C449EF56E98A6E3F156469C = {isa = PBXBuildFile; productRef = C66386830DDBA693054BC3EF; };
+		3DA1238F0CDEA655EFA92EB0 = {isa = PBXBuildFile; fileRef = 5F4CEA01E935E65AA62DE52F; };
+		3E525C4374C2AD7536086F9B = {isa = PBXBuildFile; fileRef = C69225E7CBC7E3FEF82468BC; };
+		50249AD64984E60047B46E1E = {isa = PBXBuildFile; fileRef = F47A3FB5BDE3F1F60A604714; };
+		5400E147521544D43D6A8573 = {isa = PBXBuildFile; fileRef = DE8B01AFEC0D55CBAF964F57; };
+		5AA4D140A62413A33B8B98BC = {isa = PBXBuildFile; fileRef = 2121112069682A7E1E7B9BEB; };
+		5EC2B0DBDD75CE28675EFC89 = {isa = PBXBuildFile; fileRef = 7D89D048108DE1F284813031; };
+		65F78986AF681F990E73E2B9 = {isa = PBXBuildFile; productRef = 3F3F01E99735C19F3B0CE968; };
+		673281AF4A833574B47933FC = {isa = PBXBuildFile; fileRef = C703F197949F7A5AF73BB742; };
+		692F3049D4091720B529A09C = {isa = PBXBuildFile; productRef = F15C35A55AB3AE47A1D56664; };
+		8BF9847500176184C187FC13 = {isa = PBXBuildFile; fileRef = 87781BAE84C1B0707F71C67A; };
+		97E7358B43730ED040C0CD79 = {isa = PBXBuildFile; fileRef = A130F5D86791CDE7D046953E; };
+		97EFE5307CF2F23A5B940C9F = {isa = PBXBuildFile; productRef = 8745E26B3E47A439B063F25A; };
+		97FA324CAAB166EB52EE1622 = {isa = PBXBuildFile; productRef = 21BA4868296004ECA63CA019; };
+		98C7811A465D92FBF1224EF8 = {isa = PBXBuildFile; productRef = 0641B78F510A99FF670F35CD; };
+		99617BEDBF27BE2681BE048A = {isa = PBXBuildFile; fileRef = 7F48AC1A555FD70A2CC8C1CF; };
+		A0281375E41B9A2C23049D8A = {isa = PBXBuildFile; fileRef = BF826CE07FDA0462A2FB8B26; };
+		A9F9E2548FD5BA415FC81929 = {isa = PBXBuildFile; fileRef = E6CAF66306B5769FDEB437CF; };
+		AA1482AE30A8D3D33040EF11 = {isa = PBXBuildFile; fileRef = 793DDFBD9823FC30111F374C; };
+		C04B5030EB56A8BE3D0B3D28 = {isa = PBXBuildFile; productRef = 347C5AA94E45C7ED3E893930; };
+		C301D8954C189C1AA760CB3C = {isa = PBXBuildFile; fileRef = 911100A26ADB83CA7CC693C0; };
+		C644AA91939685D0C54BBDD1 = {isa = PBXBuildFile; fileRef = EFE19D59F23F56F4C1520F58; };
+		E1066D6A4FF526817DB6D6C2 = {isa = PBXBuildFile; fileRef = 7F48AC1A555FD70A2CC8C1CF; };
+		F31265A56C0B633C023957A0 = {isa = PBXBuildFile; productRef = 5863009CEF6E2FDDB24DAF2B; };
+		F40DF52019C2DDAA96E6AF8C = {isa = PBXBuildFile; fileRef = B309EB3798A7DC9187F840F3; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FC2691CC43E401A797B02EF3 = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = 3420730AA35FF1BEC48ACAD8; remoteInfo = Runner; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0CC319434106BA472B48BD30 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Builder.swift"; path = "../../Sources/STalkApp/SelfTests+Builder.swift"; sourceTree = SOURCE_ROOT; };
+		17B5AEBFDC2C3D8A72996507 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = App.xcconfig; path = App.xcconfig; sourceTree = SOURCE_ROOT; };
+		2121112069682A7E1E7B9BEB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Editor.swift"; path = "../../Sources/STalkApp/SelfTests+Editor.swift"; sourceTree = SOURCE_ROOT; };
+		363FA9C7E3FB96DE740AA122 = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = STalkRunner; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A3F4F6106573C83B7F49350 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Fixtures.swift; path = ../../Sources/STalkApp/Fixtures.swift; sourceTree = SOURCE_ROOT; };
+		5D8D50D81B0BDD734259B3C4 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "entitlements-ide.plist"; path = "../entitlements-ide.plist"; sourceTree = SOURCE_ROOT; };
+		5F4CEA01E935E65AA62DE52F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+DebuggerAudit.swift"; path = "../../Sources/STalkApp/SelfTests+DebuggerAudit.swift"; sourceTree = SOURCE_ROOT; };
+		793DDFBD9823FC30111F374C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Packaging.swift"; path = "../../Sources/STalkApp/SelfTests+Packaging.swift"; sourceTree = SOURCE_ROOT; };
+		7C08F1CBAAC7FBC1E7CBADCD = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "App-Info.plist"; path = "App-Info.plist"; sourceTree = SOURCE_ROOT; };
+		7D89D048108DE1F284813031 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerErrors.swift; path = ../../Sources/STalkRunner/RunnerErrors.swift; sourceTree = SOURCE_ROOT; };
+		7F48AC1A555FD70A2CC8C1CF = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerSelfCheck.swift; path = ../../Sources/STalkRunner/RunnerSelfCheck.swift; sourceTree = SOURCE_ROOT; };
+		87781BAE84C1B0707F71C67A = {isa = PBXFileReference; lastKnownFileType = image.icns; name = "s-talk.icns"; path = "../Resources/s-talk.icns"; sourceTree = SOURCE_ROOT; };
+		911100A26ADB83CA7CC693C0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExportApp.swift; path = ../../Sources/STalkApp/ExportApp.swift; sourceTree = SOURCE_ROOT; };
+		9D3D7167889BBC76F5D19CA8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = ../../Sources/STalkApp/main.swift; sourceTree = SOURCE_ROOT; };
+		A130F5D86791CDE7D046953E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Debugger.swift"; path = "../../Sources/STalkApp/SelfTests+Debugger.swift"; sourceTree = SOURCE_ROOT; };
+		AB1B109E1A5AB42425BB1741 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerOptions.swift; path = ../../Sources/STalkRunner/RunnerOptions.swift; sourceTree = SOURCE_ROOT; };
+		B309EB3798A7DC9187F840F3 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+InspectorLive.swift"; path = "../../Sources/STalkApp/SelfTests+InspectorLive.swift"; sourceTree = SOURCE_ROOT; };
+		B750A5DB6D9BF8EBC378E477 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Stage3.swift"; path = "../../Sources/STalkApp/SelfTests+Stage3.swift"; sourceTree = SOURCE_ROOT; };
+		B95168CE8579BD395EAD51F3 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "s-talk.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF826CE07FDA0462A2FB8B26 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Builder2.swift"; path = "../../Sources/STalkApp/SelfTests+Builder2.swift"; sourceTree = SOURCE_ROOT; };
+		C69225E7CBC7E3FEF82468BC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SelfTests.swift; path = ../../Sources/STalkApp/SelfTests.swift; sourceTree = SOURCE_ROOT; };
+		C703F197949F7A5AF73BB742 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerDelegate.swift; path = ../../Sources/STalkRunner/RunnerDelegate.swift; sourceTree = SOURCE_ROOT; };
+		D1504933C8600B5DE93CE74B = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = entitlements.plist; path = ../entitlements.plist; sourceTree = SOURCE_ROOT; };
+		DE8B01AFEC0D55CBAF964F57 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerMenus.swift; path = ../../Sources/STalkRunner/RunnerMenus.swift; sourceTree = SOURCE_ROOT; };
+		E6CAF66306B5769FDEB437CF = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ../../Sources/STalkApp/AppDelegate.swift; sourceTree = SOURCE_ROOT; };
+		EFE19D59F23F56F4C1520F58 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = ../../Sources/STalkRunner/main.swift; sourceTree = SOURCE_ROOT; };
+		F47A3FB5BDE3F1F60A604714 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Stage4.swift"; path = "../../Sources/STalkApp/SelfTests+Stage4.swift"; sourceTree = SOURCE_ROOT; };
+		F91288DB192297DC903FE08C = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F91A55917A02E32AE8A4E7AD = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Layout2.swift"; path = "../../Sources/STalkApp/SelfTests+Layout2.swift"; sourceTree = SOURCE_ROOT; };
+		FF90ADD36E262C0520107074 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "IDE-Info.plist"; path = "IDE-Info.plist"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		81B895BDB1756D9BE118D057 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+				98C7811A465D92FBF1224EF8,
+				C04B5030EB56A8BE3D0B3D28,
+				3B269165F8225AC10595F611,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		96254D8F830B424B0C5880B8 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+				3C449EF56E98A6E3F156469C,
+				F31265A56C0B633C023957A0,
+				692F3049D4091720B529A09C,
+				97EFE5307CF2F23A5B940C9F,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		A8529A2B373B356DCD5DB63D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+				2B9898B7F550C823B14E4336,
+				65F78986AF681F990E73E2B9,
+				97FA324CAAB166EB52EE1622,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1D5F545FBA1B7116946BB4C6 = {isa = PBXGroup; children = (
+				B95168CE8579BD395EAD51F3,
+				363FA9C7E3FB96DE740AA122,
+				F91288DB192297DC903FE08C,
+			); name = Products; sourceTree = "<group>"; };
+		3F2A4297F8C147C2950DC25F = {isa = PBXGroup; children = (
+				C703F197949F7A5AF73BB742,
+				7D89D048108DE1F284813031,
+				DE8B01AFEC0D55CBAF964F57,
+				AB1B109E1A5AB42425BB1741,
+				7F48AC1A555FD70A2CC8C1CF,
+				EFE19D59F23F56F4C1520F58,
+			); name = "Runner (Sources/STalkRunner)"; sourceTree = "<group>"; };
+		4898BA602D87BE762B0F8BD0 = {isa = PBXGroup; children = (
+				17B5AEBFDC2C3D8A72996507,
+				7C08F1CBAAC7FBC1E7CBADCD,
+				FF90ADD36E262C0520107074,
+				87781BAE84C1B0707F71C67A,
+				5D8D50D81B0BDD734259B3C4,
+				D1504933C8600B5DE93CE74B,
+			); name = Settings; sourceTree = "<group>"; };
+		4EAE695AD1F489F78EA3E1C6 = {isa = PBXGroup; children = (
+				614FE1A3002554BCA8FD5F4A,
+				3F2A4297F8C147C2950DC25F,
+				4898BA602D87BE762B0F8BD0,
+				1D5F545FBA1B7116946BB4C6,
+			); name = STalk; sourceTree = "<group>"; };
+		614FE1A3002554BCA8FD5F4A = {isa = PBXGroup; children = (
+				E6CAF66306B5769FDEB437CF,
+				911100A26ADB83CA7CC693C0,
+				3A3F4F6106573C83B7F49350,
+				0CC319434106BA472B48BD30,
+				BF826CE07FDA0462A2FB8B26,
+				A130F5D86791CDE7D046953E,
+				5F4CEA01E935E65AA62DE52F,
+				2121112069682A7E1E7B9BEB,
+				B309EB3798A7DC9187F840F3,
+				F91A55917A02E32AE8A4E7AD,
+				793DDFBD9823FC30111F374C,
+				B750A5DB6D9BF8EBC378E477,
+				F47A3FB5BDE3F1F60A604714,
+				C69225E7CBC7E3FEF82468BC,
+				9D3D7167889BBC76F5D19CA8,
+			); name = "IDE (Sources/STalkApp)"; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3420730AA35FF1BEC48ACAD8 = {isa = PBXNativeTarget; buildConfigurationList = 7BC04A7B5D318D45F6D50106; buildPhases = (
+				C483A8951E40FD6DDB8308A1,
+				81B895BDB1756D9BE118D057,
+			); buildRules = (
+			); dependencies = (
+			); name = Runner; packageProductDependencies = (
+				0641B78F510A99FF670F35CD,
+				347C5AA94E45C7ED3E893930,
+				239ED463DC81D63251D3486A,
+			); productName = Runner; productReference = 363FA9C7E3FB96DE740AA122; productType = "com.apple.product-type.tool"; };
+		ACC9652797AB670E77D9DAEA = {isa = PBXNativeTarget; buildConfigurationList = 6806CF7B08C9A4DEF250C948; buildPhases = (
+				4B24E0A6DB6BE3A91B2FAC50,
+				A8529A2B373B356DCD5DB63D,
+				5FD2ED7290EDD8451EA05D06,
+			); buildRules = (
+			); dependencies = (
+			); name = App; packageProductDependencies = (
+				1C2F7DC447B8012EB258990E,
+				3F3F01E99735C19F3B0CE968,
+				21BA4868296004ECA63CA019,
+			); productName = App; productReference = F91288DB192297DC903FE08C; productType = "com.apple.product-type.application"; };
+		EFFB1664FABBD05946C0DB03 = {isa = PBXNativeTarget; buildConfigurationList = C5E795D2AC686E2D8BA55D5B; buildPhases = (
+				8931E500F0247426C718559A,
+				96254D8F830B424B0C5880B8,
+				1154E148CD214FCEF36CA806,
+				B19F6B73308CDB1C49C45E83,
+			); buildRules = (
+			); dependencies = (
+				ABCE07755F95354DAA866578,
+			); name = "s-talk"; packageProductDependencies = (
+				C66386830DDBA693054BC3EF,
+				5863009CEF6E2FDDB24DAF2B,
+				F15C35A55AB3AE47A1D56664,
+				8745E26B3E47A439B063F25A,
+			); productName = "s-talk"; productReference = B95168CE8579BD395EAD51F3; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A1806D8FE767B99D399E13F3; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (
+				en,
+				Base,
+			); mainGroup = 4EAE695AD1F489F78EA3E1C6; packageReferences = (
+				EFE90A8E604A7C840E88D03A,
+			); productRefGroup = 1D5F545FBA1B7116946BB4C6; projectDirPath = ""; projectRoot = ""; targets = (
+				EFFB1664FABBD05946C0DB03,
+				ACC9652797AB670E77D9DAEA,
+				3420730AA35FF1BEC48ACAD8,
+			); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1154E148CD214FCEF36CA806 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				8BF9847500176184C187FC13,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5FD2ED7290EDD8451EA05D06 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (
+			); inputPaths = (
+			); name = "Copy the s-talk project, icon and licences"; outputPaths = (
+			); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "set -euo pipefail\n# Copies the s-talk project named in App.xcconfig into the application (same layout as make-app.sh).\nsource \"$SRCROOT/../lib.sh\"\ncase \"$STALK_PROJECT\" in /*) project=\"$STALK_PROJECT\" ;; *) project=\"$SRCROOT/$STALK_PROJECT\" ;; esac\n[ -d \"$project\" ] || { echo \"error: STALK_PROJECT in App.xcconfig is not a directory: $project\"; exit 1; }\nls \"$project\"/*.st >/dev/null 2>&1 || { echo \"error: no .st files in $project\"; exit 1; }\nresources=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nrm -rf \"$resources/Project\"\nmkdir -p \"$resources/Project\"\nrs=(-a --delete --exclude '.*')\n[ -f \"$project/.gitignore\" ] && rs+=(--exclude-from \"$project/.gitignore\")\nrsync \"${rs[@]}\" \"$project/\" \"$resources/Project/\"\ncase \"$STALK_ICON\" in /*) icon=\"$STALK_ICON\" ;; *) icon=\"$SRCROOT/$STALK_ICON\" ;; esac\npk_icon \"$icon\" \"$resources/AppIcon.icns\"\npk_copy_licenses \"$SRCROOT/..\" \"$resources\"\n"; };
+		B19F6B73308CDB1C49C45E83 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (
+			); inputPaths = (
+			); name = "Embed the runner and the packaging scripts"; outputPaths = (
+			); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "set -euo pipefail\n# File > Export as Application needs the runtime and the packaging scripts inside the IDE (same layout as make-ide-app.sh).\nsource \"$SRCROOT/../lib.sh\"\ncontents=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH\"\nmkdir -p \"$contents/Helpers\" \"$contents/Resources/Packaging/Resources/Licenses\"\ncp \"$BUILT_PRODUCTS_DIR/STalkRunner\" \"$contents/Helpers/STalkRunner\"\ncp \"$SRCROOT/../make-app.sh\" \"$SRCROOT/../lib.sh\" \"$SRCROOT/../entitlements.plist\" \"$contents/Resources/Packaging/\"\ncp \"$SRCROOT/../Resources/app-default.icns\" \"$contents/Resources/Packaging/Resources/\"\ncp \"$SRCROOT\"/../Resources/Licenses/* \"$contents/Resources/Packaging/Resources/Licenses/\"\npk_copy_licenses \"$SRCROOT/..\" \"$contents/Resources\"\n# The helper is signed here; Xcode signs the application itself afterwards.\ncodesign --force --options runtime --timestamp=none --entitlements \"$SRCROOT/../entitlements.plist\" -s \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" \"$contents/Helpers/STalkRunner\"\n"; };
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4B24E0A6DB6BE3A91B2FAC50 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				0A219803B4EFA8C8F4341677,
+				5EC2B0DBDD75CE28675EFC89,
+				5400E147521544D43D6A8573,
+				1291970EAC93F1801AD467F5,
+				99617BEDBF27BE2681BE048A,
+				C644AA91939685D0C54BBDD1,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		8931E500F0247426C718559A = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				A9F9E2548FD5BA415FC81929,
+				C301D8954C189C1AA760CB3C,
+				2FE754700E28C0B5ED69E606,
+				02A70083AF194C9E0AC78334,
+				A0281375E41B9A2C23049D8A,
+				97E7358B43730ED040C0CD79,
+				3DA1238F0CDEA655EFA92EB0,
+				5AA4D140A62413A33B8B98BC,
+				F40DF52019C2DDAA96E6AF8C,
+				2A2901D920C6BE192D28AD9B,
+				AA1482AE30A8D3D33040EF11,
+				08573E422B3B5E0CD4E0DEE2,
+				50249AD64984E60047B46E1E,
+				3E525C4374C2AD7536086F9B,
+				162D56BA7BBB752B74910235,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		C483A8951E40FD6DDB8308A1 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				673281AF4A833574B47933FC,
+				06895FE3D773C922B3033150,
+				00C2B6D097B335D653E011DE,
+				15DCC505D90A0CDF3C23CCAC,
+				E1066D6A4FF526817DB6D6C2,
+				1019D9E1BFD581FB185C18F0,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		ABCE07755F95354DAA866578 = {isa = PBXTargetDependency; target = 3420730AA35FF1BEC48ACAD8; targetProxy = FC2691CC43E401A797B02EF3; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1049313295E249AC42820EE6 = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../entitlements.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mamipress.s-talk.runner";
+				PRODUCT_MODULE_NAME = STalkRunnerTool;
+				PRODUCT_NAME = STalkRunner;
+				SKIP_INSTALL = YES;
+			}; name = Debug; };
+		5EFECA87EDB6D40348F6D7C5 = {isa = XCBuildConfiguration; baseConfigurationReference = 17B5AEBFDC2C3D8A72996507; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../entitlements.plist;
+				INFOPLIST_FILE = "App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_MODULE_NAME = STalkBundledApp;
+				PRODUCT_NAME = "$(APP_NAME)";
+			}; name = Debug; };
+		6AFE22E70BE079CBB63426F8 = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.4.0;
+				OTHER_LDFLAGS = (
+					"-Wl,-stack_size,0x20000000",
+				);
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			}; name = Release; };
+		9798068A170403FC7E0D630A = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "../entitlements-ide.plist";
+				INFOPLIST_FILE = "IDE-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mamipress.s-talk.ide";
+				PRODUCT_MODULE_NAME = STalkIDE;
+				PRODUCT_NAME = "s-talk";
+			}; name = Release; };
+		A08235453F87891B35190264 = {isa = XCBuildConfiguration; baseConfigurationReference = 17B5AEBFDC2C3D8A72996507; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../entitlements.plist;
+				INFOPLIST_FILE = "App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_MODULE_NAME = STalkBundledApp;
+				PRODUCT_NAME = "$(APP_NAME)";
+			}; name = Release; };
+		A12483C9853F3A3D61074457 = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../entitlements.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mamipress.s-talk.runner";
+				PRODUCT_MODULE_NAME = STalkRunnerTool;
+				PRODUCT_NAME = STalkRunner;
+				SKIP_INSTALL = YES;
+			}; name = Release; };
+		C6B2F5164CC3DBB746EC3559 = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "../entitlements-ide.plist";
+				INFOPLIST_FILE = "IDE-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mamipress.s-talk.ide";
+				PRODUCT_MODULE_NAME = STalkIDE;
+				PRODUCT_NAME = "s-talk";
+			}; name = Debug; };
+		D48F58F8CA231B2301441318 = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.4.0;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"-Wl,-stack_size,0x20000000",
+				);
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			}; name = Debug; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6806CF7B08C9A4DEF250C948 = {isa = XCConfigurationList; buildConfigurations = (
+				5EFECA87EDB6D40348F6D7C5,
+				A08235453F87891B35190264,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		7BC04A7B5D318D45F6D50106 = {isa = XCConfigurationList; buildConfigurations = (
+				1049313295E249AC42820EE6,
+				A12483C9853F3A3D61074457,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1806D8FE767B99D399E13F3 = {isa = XCConfigurationList; buildConfigurations = (
+				D48F58F8CA231B2301441318,
+				6AFE22E70BE079CBB63426F8,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		C5E795D2AC686E2D8BA55D5B = {isa = XCConfigurationList; buildConfigurations = (
+				C6B2F5164CC3DBB746EC3559,
+				9798068A170403FC7E0D630A,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EFE90A8E604A7C840E88D03A = {isa = XCLocalSwiftPackageReference; relativePath = "../.."; };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0641B78F510A99FF670F35CD = {isa = XCSwiftPackageProductDependency; productName = STalkKit; };
+		1C2F7DC447B8012EB258990E = {isa = XCSwiftPackageProductDependency; productName = STalkKit; };
+		21BA4868296004ECA63CA019 = {isa = XCSwiftPackageProductDependency; productName = STalkSwiftUIX; };
+		239ED463DC81D63251D3486A = {isa = XCSwiftPackageProductDependency; productName = STalkSwiftUIX; };
+		347C5AA94E45C7ED3E893930 = {isa = XCSwiftPackageProductDependency; productName = STalkUI; };
+		3F3F01E99735C19F3B0CE968 = {isa = XCSwiftPackageProductDependency; productName = STalkUI; };
+		5863009CEF6E2FDDB24DAF2B = {isa = XCSwiftPackageProductDependency; productName = STalkUI; };
+		8745E26B3E47A439B063F25A = {isa = XCSwiftPackageProductDependency; productName = STalkSwiftUIX; };
+		C66386830DDBA693054BC3EF = {isa = XCSwiftPackageProductDependency; productName = STalkKit; };
+		F15C35A55AB3AE47A1D56664 = {isa = XCSwiftPackageProductDependency; productName = STalkBuilder; };
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}

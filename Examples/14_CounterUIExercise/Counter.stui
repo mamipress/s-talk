@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "owner": "CounterController",
+  "root": {
+    "children": [
+      {
+        "id": "countLabel",
+        "kind": "Label",
+        "outlet": "countLabel",
+        "props": {
+          "alignment": "center",
+          "anchors": ["left", "top", "right"],
+          "font": {
+            "size": 36,
+            "weight": "semibold"
+          },
+          "frame": [20, 24, 280, 44],
+          "text": "0"
+        }
+      },
+      {
+        "action": "incrementButtonClicked:",
+        "id": "incrementButton",
+        "kind": "Button",
+        "props": {
+          "frame": [20, 96, 130, 32],
+          "key": "return",
+          "title": "+1"
+        }
+      },
+      {
+        "action": "resetButtonClicked:",
+        "id": "resetButton",
+        "kind": "Button",
+        "props": {
+          "frame": [170, 96, 130, 32],
+          "title": "Reset"
+        }
+      },
+      {
+        "id": "stepLabel",
+        "kind": "Label",
+        "outlet": "stepLabel",
+        "props": {
+          "frame": [20, 146, 100, 20],
+          "text": "Step: 1"
+        }
+      },
+      {
+        "action": "stepStepperClicked:",
+        "id": "stepStepper",
+        "kind": "Stepper",
+        "props": {
+          "frame": [128, 142, 19, 28],
+          "maxValue": 10,
+          "minValue": 1,
+          "value": 1
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "resizable": false,
+      "size": [320, 186],
+      "title": "Counter"
+    }
+  }
+}

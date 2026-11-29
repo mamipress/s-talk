@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "owner": "MemoController",
+  "root": {
+    "children": [
+      {
+        "action": "newButtonClicked:",
+        "id": "newButton",
+        "kind": "Button",
+        "props": {
+          "frame": [12, 10, 80, 28],
+          "title": "New"
+        }
+      },
+      {
+        "action": "openButtonClicked:",
+        "id": "openButton",
+        "kind": "Button",
+        "props": {
+          "frame": [100, 10, 80, 28],
+          "title": "Open…"
+        }
+      },
+      {
+        "action": "saveButtonClicked:",
+        "id": "saveButton",
+        "kind": "Button",
+        "props": {
+          "frame": [188, 10, 80, 28],
+          "title": "Save"
+        }
+      },
+      {
+        "action": "saveAsButtonClicked:",
+        "id": "saveAsButton",
+        "kind": "Button",
+        "props": {
+          "frame": [276, 10, 96, 28],
+          "title": "Save As…"
+        }
+      },
+      {
+        "events": {
+          "changed": "textViewChanged:"
+        },
+        "id": "textView",
+        "kind": "TextView",
+        "outlet": "textView",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "font": {
+            "size": 14,
+            "weight": "regular"
+          },
+          "frame": [0, 48, 560, 324]
+        }
+      },
+      {
+        "id": "statusLabel",
+        "kind": "Label",
+        "outlet": "statusLabel",
+        "props": {
+          "anchors": ["left", "right", "bottom"],
+          "font": {
+            "size": 11,
+            "weight": "regular"
+          },
+          "frame": [12, 378, 536, 16],
+          "text": "Not saved yet",
+          "textColor": "secondaryLabelColor"
+        }
+      }
+    ],
+    "events": {
+      "closed": "windowClosed:"
+    },
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [380, 200],
+      "size": [560, 400],
+      "title": "Untitled"
+    }
+  }
+}

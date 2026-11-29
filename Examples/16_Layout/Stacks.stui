@@ -1,0 +1,288 @@
+{
+  "format": 1,
+  "root": {
+    "children": [
+      {
+        "id": "caption1",
+        "kind": "Label",
+        "props": {
+          "frame": [16, 12, 400, 16],
+          "text": "gravity"
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "a1",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 60, 32],
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b1",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 90, 32],
+                  "title": "Bravo"
+                }
+              },
+              {
+                "id": "c1",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 130, 32],
+                  "title": "Charlie"
+                }
+              }
+            ],
+            "id": "stack1",
+            "kind": "StackView",
+            "props": {
+              "anchors": ["left", "top", "right"],
+              "frame": [0, 0, 428, 36],
+              "orientation": "horizontal"
+            }
+          }
+        ],
+        "id": "row1",
+        "kind": "View",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "backgroundColor": "#0969DA22",
+          "frame": [16, 32, 428, 36]
+        }
+      },
+      {
+        "id": "caption2",
+        "kind": "Label",
+        "props": {
+          "frame": [16, 80, 400, 16],
+          "text": "equalSpacing"
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "a2",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 60, 32],
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b2",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 90, 32],
+                  "title": "Bravo"
+                }
+              },
+              {
+                "id": "c2",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 130, 32],
+                  "title": "Charlie"
+                }
+              }
+            ],
+            "id": "stack2",
+            "kind": "StackView",
+            "props": {
+              "anchors": ["left", "top", "right"],
+              "distribution": "equalSpacing",
+              "frame": [0, 0, 428, 36],
+              "orientation": "horizontal"
+            }
+          }
+        ],
+        "id": "row2",
+        "kind": "View",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "backgroundColor": "#0969DA22",
+          "frame": [16, 100, 428, 36]
+        }
+      },
+      {
+        "id": "caption3",
+        "kind": "Label",
+        "props": {
+          "frame": [16, 148, 400, 16],
+          "text": "fill"
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "a3",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 60, 32],
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b3",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 90, 32],
+                  "title": "Bravo"
+                }
+              },
+              {
+                "id": "c3",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 130, 32],
+                  "title": "Charlie"
+                }
+              }
+            ],
+            "id": "stack3",
+            "kind": "StackView",
+            "props": {
+              "anchors": ["left", "top", "right"],
+              "distribution": "fill",
+              "frame": [0, 0, 428, 36],
+              "orientation": "horizontal"
+            }
+          }
+        ],
+        "id": "row3",
+        "kind": "View",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "backgroundColor": "#0969DA22",
+          "frame": [16, 168, 428, 36]
+        }
+      },
+      {
+        "id": "caption4",
+        "kind": "Label",
+        "props": {
+          "frame": [16, 216, 400, 16],
+          "text": "fillEqually"
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "a4",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 60, 32],
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b4",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 90, 32],
+                  "title": "Bravo"
+                }
+              },
+              {
+                "id": "c4",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 130, 32],
+                  "title": "Charlie"
+                }
+              }
+            ],
+            "id": "stack4",
+            "kind": "StackView",
+            "props": {
+              "anchors": ["left", "top", "right"],
+              "distribution": "fillEqually",
+              "frame": [0, 0, 428, 36],
+              "orientation": "horizontal"
+            }
+          }
+        ],
+        "id": "row4",
+        "kind": "View",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "backgroundColor": "#0969DA22",
+          "frame": [16, 236, 428, 36]
+        }
+      },
+      {
+        "id": "caption5",
+        "kind": "Label",
+        "props": {
+          "frame": [16, 284, 400, 16],
+          "text": "fillProportionally"
+        }
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "id": "a5",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 60, 32],
+                  "title": "A"
+                }
+              },
+              {
+                "id": "b5",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 90, 32],
+                  "title": "Bravo"
+                }
+              },
+              {
+                "id": "c5",
+                "kind": "Button",
+                "props": {
+                  "frame": [0, 0, 130, 32],
+                  "title": "Charlie"
+                }
+              }
+            ],
+            "id": "stack5",
+            "kind": "StackView",
+            "props": {
+              "anchors": ["left", "top", "right"],
+              "distribution": "fillProportionally",
+              "frame": [0, 0, 428, 36],
+              "orientation": "horizontal"
+            }
+          }
+        ],
+        "id": "row5",
+        "kind": "View",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "backgroundColor": "#0969DA22",
+          "frame": [16, 304, 428, 36]
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [340, 356],
+      "size": [460, 356],
+      "title": "Stacks"
+    }
+  }
+}

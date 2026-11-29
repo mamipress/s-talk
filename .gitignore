@@ -1,0 +1,26 @@
+# Build products and caches
+.build/
+.swiftpm/
+DerivedData/
+dist/
+node_modules/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Self-test screenshots
+.bridge/
+
+# Scratch
+_to_delete/
+_probe/
+tools/
+.vscode/
+
+# Not part of the public repository: the book, and the internal notes
+# (the language reference is the only public document).
+book/
+docs/*
+!docs/LANGUAGE.md
+!docs/LANGUAGE.en.md
+CLAUDE.md

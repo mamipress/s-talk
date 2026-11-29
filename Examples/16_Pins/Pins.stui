@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "root": {
+    "children": [
+      {
+        "id": "heading",
+        "kind": "Label",
+        "props": {
+          "alignment": "center",
+          "font": {
+            "size": 13,
+            "weight": "semibold"
+          },
+          "frame": [170, 16, 120, 20],
+          "pins": {
+            "centerX": 0,
+            "top": 16
+          },
+          "text": "Find in notes"
+        }
+      },
+      {
+        "id": "field",
+        "kind": "SearchField",
+        "props": {
+          "frame": [20, 48, 420, 22],
+          "pins": {
+            "left": 20,
+            "maxWidth": 500,
+            "right": 20,
+            "top": 48
+          }
+        }
+      },
+      {
+        "id": "list",
+        "kind": "TextView",
+        "props": {
+          "frame": [20, 82, 420, 174],
+          "pins": {
+            "bottom": {
+              "gap": 12,
+              "to": "ok"
+            },
+            "left": 20,
+            "minHeight": 80,
+            "minWidth": 240,
+            "right": 20,
+            "top": {
+              "gap": 12,
+              "to": "field"
+            }
+          },
+          "text": "The text view fills the space between the field and the buttons."
+        }
+      },
+      {
+        "id": "ok",
+        "kind": "Button",
+        "props": {
+          "frame": [344, 268, 96, 32],
+          "key": "return",
+          "pins": {
+            "bottom": 20,
+            "right": 20
+          },
+          "title": "OK"
+        }
+      },
+      {
+        "id": "cancel",
+        "kind": "Button",
+        "props": {
+          "frame": [240, 268, 96, 32],
+          "key": "escape",
+          "pins": {
+            "bottom": 20,
+            "right": {
+              "gap": 8,
+              "to": "ok"
+            }
+          },
+          "title": "Cancel"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "size": [460, 320],
+      "title": "Pins"
+    }
+  }
+}

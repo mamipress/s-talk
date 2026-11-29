@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "id": "sidebarTitle",
+            "kind": "Label",
+            "props": {
+              "font": {
+                "size": 13,
+                "weight": "bold"
+              },
+              "frame": [0, 0, 100, 16],
+              "text": "Folders"
+            }
+          },
+          {
+            "id": "inboxButton",
+            "kind": "Button",
+            "props": {
+              "frame": [0, 0, 100, 32],
+              "title": "Inbox"
+            }
+          },
+          {
+            "id": "draftsButton",
+            "kind": "Button",
+            "props": {
+              "frame": [0, 0, 100, 32],
+              "title": "Drafts"
+            }
+          },
+          {
+            "id": "sentButton",
+            "kind": "Button",
+            "props": {
+              "frame": [0, 0, 100, 32],
+              "title": "Sent"
+            }
+          }
+        ],
+        "id": "sidebar",
+        "kind": "StackView",
+        "props": {
+          "anchors": ["left", "top", "bottom"],
+          "frame": [12, 12, 110, 236],
+          "spacing": 8
+        }
+      },
+      {
+        "id": "editor",
+        "kind": "TextView",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "frame": [134, 12, 294, 236],
+          "text": "This text view is anchored to all four edges,\nso it grows with the window."
+        }
+      },
+      {
+        "id": "status",
+        "kind": "Label",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [12, 266, 120, 16],
+          "text": "3 messages",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "id": "page",
+        "kind": "Label",
+        "props": {
+          "alignment": "center",
+          "anchors": ["bottom"],
+          "frame": [190, 266, 60, 16],
+          "text": "1 / 3"
+        }
+      },
+      {
+        "children": [
+          {
+            "id": "cancelButton",
+            "kind": "Button",
+            "props": {
+              "frame": [0, 0, 86, 32],
+              "key": "escape",
+              "title": "Cancel"
+            }
+          },
+          {
+            "id": "okButton",
+            "kind": "Button",
+            "props": {
+              "frame": [0, 0, 86, 32],
+              "key": "return",
+              "title": "OK"
+            }
+          }
+        ],
+        "id": "buttons",
+        "kind": "StackView",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [248, 258, 180, 32],
+          "orientation": "horizontal"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [320, 200],
+      "size": [440, 300],
+      "title": "Layout"
+    }
+  }
+}

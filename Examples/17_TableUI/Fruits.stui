@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "owner": "FruitsController",
+  "root": {
+    "children": [
+      {
+        "events": {
+          "doubleClick": "tableDoubleClick:",
+          "selectionChanged": "tableSelectionChanged:"
+        },
+        "id": "table",
+        "kind": "TableView",
+        "outlet": "table",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "columns": ["Name", "Price"],
+          "frame": [20, 20, 340, 196]
+        }
+      },
+      {
+        "id": "nameField",
+        "kind": "TextField",
+        "outlet": "nameField",
+        "props": {
+          "anchors": ["left", "bottom", "right"],
+          "frame": [20, 228, 150, 21],
+          "placeholder": "Name"
+        }
+      },
+      {
+        "id": "priceField",
+        "kind": "TextField",
+        "outlet": "priceField",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [178, 228, 70, 21],
+          "placeholder": "Price"
+        }
+      },
+      {
+        "action": "addButtonClicked:",
+        "id": "addButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["right", "bottom"],
+          "frame": [256, 222, 104, 32],
+          "key": "return",
+          "title": "Add"
+        }
+      },
+      {
+        "action": "removeButtonClicked:",
+        "id": "removeButton",
+        "kind": "Button",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [20, 258, 104, 32],
+          "title": "Remove"
+        }
+      },
+      {
+        "id": "statusLabel",
+        "kind": "Label",
+        "outlet": "statusLabel",
+        "props": {
+          "anchors": ["left", "bottom", "right"],
+          "frame": [136, 266, 224, 16],
+          "text": "No selection",
+          "textColor": "secondaryLabelColor"
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [300, 200],
+      "size": [380, 300],
+      "title": "Fruits"
+    }
+  }
+}

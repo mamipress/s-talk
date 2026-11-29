@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "owner": "ReaderController",
+  "root": {
+    "children": [
+      {
+        "action": "openButtonClicked:",
+        "id": "openButton",
+        "kind": "Button",
+        "props": {
+          "frame": [12, 12, 116, 28],
+          "title": "Open Folder…"
+        }
+      },
+      {
+        "id": "folderLabel",
+        "kind": "Label",
+        "outlet": "folderLabel",
+        "props": {
+          "frame": [136, 18, 164, 17],
+          "text": "No folder",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "action": "searchFieldChanged:",
+        "events": {
+          "changed": "searchFieldChanged:"
+        },
+        "id": "searchField",
+        "kind": "SearchField",
+        "outlet": "searchField",
+        "props": {
+          "frame": [12, 48, 288, 24],
+          "placeholder": "Search all files"
+        }
+      },
+      {
+        "events": {
+          "selectionChanged": "tableSelectionChanged:"
+        },
+        "id": "table",
+        "kind": "TableView",
+        "outlet": "table",
+        "props": {
+          "alternatingRows": false,
+          "anchors": ["left", "top", "bottom"],
+          "columns": ["Contents"],
+          "frame": [12, 82, 288, 628],
+          "headers": false
+        }
+      },
+      {
+        "id": "statusLabel",
+        "kind": "Label",
+        "outlet": "statusLabel",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "font": {
+            "size": 11,
+            "weight": "regular"
+          },
+          "frame": [12, 726, 176, 15],
+          "text": "",
+          "textColor": "secondaryLabelColor"
+        }
+      },
+      {
+        "action": "checkButtonClicked:",
+        "id": "checkButton",
+        "kind": "Button",
+        "outlet": "checkButton",
+        "props": {
+          "anchors": ["left", "bottom"],
+          "frame": [192, 718, 108, 28],
+          "title": "Check Links"
+        }
+      },
+      {
+        "id": "pageArea",
+        "kind": "View",
+        "outlet": "pageArea",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "frame": [312, 0, 868, 760]
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "minSize": [720, 420],
+      "size": [1180, 760],
+      "title": "Markdown Reader"
+    }
+  }
+}

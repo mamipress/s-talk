@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "owner": "ControlsController",
+  "root": {
+    "children": [
+      {
+        "id": "greeting",
+        "kind": "Label",
+        "outlet": "greeting",
+        "props": {
+          "anchors": ["left", "top", "right"],
+          "font": {
+            "size": 16,
+            "weight": "semibold"
+          },
+          "frame": [20, 16, 480, 22],
+          "text": "Hello"
+        }
+      },
+      {
+        "action": "nameEntered:",
+        "events": {
+          "changed": "nameChanged:"
+        },
+        "id": "nameField",
+        "kind": "TextField",
+        "outlet": "nameField",
+        "props": {
+          "frame": [20, 50, 230, 21],
+          "placeholder": "Name"
+        }
+      },
+      {
+        "id": "secretField",
+        "kind": "SecureTextField",
+        "outlet": "secretField",
+        "props": {
+          "frame": [20, 80, 230, 21],
+          "placeholder": "Password"
+        }
+      },
+      {
+        "id": "searchField",
+        "kind": "SearchField",
+        "outlet": "searchField",
+        "props": {
+          "frame": [20, 110, 230, 22]
+        }
+      },
+      {
+        "id": "combo",
+        "kind": "ComboBox",
+        "outlet": "combo",
+        "props": {
+          "frame": [20, 142, 230, 26],
+          "items": ["Tea", "Coffee", "Juice"],
+          "text": "Tea"
+        }
+      },
+      {
+        "id": "notes",
+        "kind": "TextView",
+        "outlet": "notes",
+        "props": {
+          "frame": [20, 178, 230, 70],
+          "text": "Notes"
+        }
+      },
+      {
+        "id": "datePicker",
+        "kind": "DatePicker",
+        "outlet": "datePicker",
+        "props": {
+          "frame": [20, 258, 160, 28]
+        }
+      },
+      {
+        "id": "checkbox",
+        "kind": "Checkbox",
+        "outlet": "checkbox",
+        "props": {
+          "frame": [270, 50, 230, 18],
+          "title": "Gift wrap"
+        }
+      },
+      {
+        "action": "sizeChanged:",
+        "id": "radioSmall",
+        "kind": "RadioButton",
+        "outlet": "radioSmall",
+        "props": {
+          "checked": true,
+          "frame": [270, 76, 110, 18],
+          "title": "Small"
+        }
+      },
+      {
+        "action": "sizeChanged:",
+        "id": "radioLarge",
+        "kind": "RadioButton",
+        "outlet": "radioLarge",
+        "props": {
+          "frame": [390, 76, 110, 18],
+          "title": "Large"
+        }
+      },
+      {
+        "id": "toggle",
+        "kind": "Switch",
+        "outlet": "toggle",
+        "props": {
+          "frame": [270, 102, 40, 24]
+        }
+      },
+      {
+        "id": "popup",
+        "kind": "PopUpButton",
+        "outlet": "popup",
+        "props": {
+          "frame": [270, 134, 160, 25],
+          "items": ["Red", "Green", "Blue"]
+        }
+      },
+      {
+        "id": "segments",
+        "kind": "SegmentedControl",
+        "outlet": "segments",
+        "props": {
+          "frame": [270, 166, 200, 24],
+          "segments": ["S", "M", "L"]
+        }
+      },
+      {
+        "id": "colorWell",
+        "kind": "ColorWell",
+        "outlet": "colorWell",
+        "props": {
+          "frame": [270, 198, 44, 24]
+        }
+      },
+      {
+        "action": "sliderChanged:",
+        "id": "slider",
+        "kind": "Slider",
+        "outlet": "slider",
+        "props": {
+          "frame": [270, 232, 180, 24]
+        }
+      },
+      {
+        "id": "valueLabel",
+        "kind": "Label",
+        "outlet": "valueLabel",
+        "props": {
+          "alignment": "right",
+          "frame": [460, 235, 40, 16],
+          "text": "50"
+        }
+      },
+      {
+        "id": "progress",
+        "kind": "ProgressBar",
+        "outlet": "progress",
+        "props": {
+          "frame": [270, 262, 230, 20],
+          "value": 50
+        }
+      },
+      {
+        "action": "stepperChanged:",
+        "id": "stepper",
+        "kind": "Stepper",
+        "outlet": "stepper",
+        "props": {
+          "frame": [270, 290, 19, 28],
+          "maxValue": 5,
+          "value": 3
+        }
+      },
+      {
+        "id": "level",
+        "kind": "LevelIndicator",
+        "outlet": "level",
+        "props": {
+          "frame": [300, 295, 200, 18]
+        }
+      },
+      {
+        "action": "fill:",
+        "id": "fillButton",
+        "kind": "Button",
+        "props": {
+          "frame": [20, 330, 110, 32],
+          "title": "Fill"
+        }
+      },
+      {
+        "action": "read:",
+        "id": "readButton",
+        "kind": "Button",
+        "props": {
+          "frame": [140, 330, 110, 32],
+          "key": "return",
+          "title": "Read"
+        }
+      },
+      {
+        "id": "report",
+        "kind": "TextView",
+        "outlet": "report",
+        "props": {
+          "anchors": ["left", "top", "right", "bottom"],
+          "editable": false,
+          "font": {
+            "monospaced": true,
+            "size": 11,
+            "weight": "regular"
+          },
+          "frame": [20, 372, 480, 212]
+        }
+      }
+    ],
+    "id": "window",
+    "kind": "Window",
+    "props": {
+      "size": [520, 604],
+      "title": "Control Values"
+    }
+  }
+}
