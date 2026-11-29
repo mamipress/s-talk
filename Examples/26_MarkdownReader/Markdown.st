@@ -40,6 +40,9 @@ NSObject subclass: MarkdownConverter [
         codes doWithIndex: [:code :i |
             html replaceOccurrencesOfString: '⟦' , i printString , '⟧'
                 withString: code options: 0 range: {0. html length}].
+        "An escaped bar of a table row (see cells:), also inside code."
+        html replaceOccurrencesOfString: '⟦bar⟧' withString: '|'
+            options: 0 range: {0. html length}.
         ^ html
     ]
 
@@ -160,10 +163,13 @@ NSObject subclass: MarkdownConverter [
     ]
 
     "The cells of one table row, already converted.
-     Code spans are set aside first, so a | inside `code` does not split."
+     Code spans are set aside first, so a | inside `code` does not split.
+     \| stands for a bar that is not a column separator, in code as well."
     cells: line [
         | text |
-        text := self trim: (self protect: line).
+        text := line stringByReplacingOccurrencesOfString: '\|'
+            withString: '⟦bar⟧'.
+        text := self trim: (self protect: text).
         (text hasPrefix: '|') ifTrue: [text := text substringFromIndex: 1].
         (text hasSuffix: '|')
             ifTrue: [text := text substringToIndex: text length - 1].
