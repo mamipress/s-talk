@@ -536,6 +536,15 @@ runnerCheck("stage3 STProject: reload changes behaviour; a broken reload keeps t
     write(d, "Ext.st", "NSString extend [ rUnrelated [ ^ 1 ] ]\n")
     project.reload((d as NSString).appendingPathComponent("Ext.st"))
     if ev("NSValueTransformer allowsReverseTransformation") != "true" { problems.append("original method not restored") }
+    // Two blocks for the same class in one file: the later block keeps the methods of the earlier one.
+    let ext = (d as NSString).appendingPathComponent("Ext.st")
+    write(d, "Ext.st", "NSString extend [ rOne [ ^ 1 ] rTwo [ ^ 2 ] ]\nNSString class extend [ rThree [ ^ 3 ] ]\n")
+    project.reload(ext)
+    if ev("'a' rOne + 'a' rTwo + NSString rThree") != "6" { problems.append("two blocks: \(ev("'a' rOne + 'a' rTwo + NSString rThree"))") }
+    // ...and what the file no longer defines still goes away.
+    write(d, "Ext.st", "NSString extend [ rOne [ ^ 1 ] ]\nNSString class extend [ rThree [ ^ 3 ] ]\n")
+    project.reload(ext)
+    if ev("'a' rOne + NSString rThree") != "4" || !ev("'a' rTwo").contains("does not understand") { problems.append("after removing rTwo: \(ev("'a' rTwo"))") }
     return (problems.isEmpty, problems.isEmpty ? "reload applied, top-level statements skipped, broken file kept the old class, removed extension restored the ObjC method" : problems.joined(separator: "; "))
 }
 

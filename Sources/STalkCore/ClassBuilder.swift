@@ -212,6 +212,8 @@ extension STInterpreter {
             if replacing { return old.isExtension }
             // Extension re-applied from the same file: drop what that file no longer defines.
             guard let path = d.source.path else { return true }
+            // Methods from an earlier block of the same load (`X extend [...]` then `X class extend [...]`) stay.
+            if loadStamp != 0 && old.loadStamp == loadStamp { return true }
             return !(old.isExtension && old.file == path)
         }
         var inst = info.instanceMethods.filter { keep($0.value) }
