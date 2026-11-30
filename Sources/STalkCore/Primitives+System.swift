@@ -32,6 +32,7 @@ extension Primitives {
         t["evaluate:"] = { I, _, a in try I.evaluate(try I.argString(a[0], "evaluate:"), name: "evaluate:") }
         t["fileIn:"] = { I, _, a in try I.fileIn(try I.argString(a[0], "fileIn:")) }
         t["fileInDirectory:"] = { I, _, a in try I.fileInDirectory(try I.argString(a[0], "fileInDirectory:")) }
+        t["packageDirectory:"] = { I, _, a in try I.packageDirectory(try I.argString(a[0], "packageDirectory:")) as NSString }
         // Sends through the Objective-C runtime only (calls the IMP of a Smalltalk method like ObjC code would).
         t["objcSend:to:withArguments:"] = { I, _, a in
             let sel = try I.argString(a[0], "objcSend:to:withArguments:")
@@ -84,7 +85,7 @@ extension Primitives {
         // API metadata (constants, enum cases, C functions, block signatures from the SDK headers).
         t["apiNames:"] = { I, _, a in I.bridge.apiNames(try I.argString(a[0], "apiNames:")) }
         t["apiInfo:"] = { I, _, a in STAPIMetadata.shared.info(forName: try I.argString(a[0], "apiInfo:")).map { $0 as NSString } }
-        t["version"] = { _, _, _ in "s-talk 0.4 (Stage 4)" as NSString }
+        t["version"] = { _, _, _ in STalkVersion.banner as NSString }
         registerAppEnvironment(&t)
     }
 

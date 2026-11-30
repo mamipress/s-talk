@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "Greeting": {
+      "path": "vendor/Greeting"
+    }
+  },
+  "name": "HelloPackages",
+  "version": "1.0.0"
+}

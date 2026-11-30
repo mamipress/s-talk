@@ -1,4 +1,5 @@
 import Foundation
+import STalkCore
 
 /// Error reading a `.stui` document (with a position for JSON syntax errors).
 public struct STUIError: Error, CustomStringConvertible {

@@ -15,14 +15,15 @@
 #   --keep-running         do not quit when the last window closes
 #   --copyright TEXT       NSHumanReadableCopyright
 #   --exclude PATTERN      do not copy matching files (repeatable). Dot files and the patterns in the
-#                          project's .gitignore are always left out
+#                          project's .gitignore are always left out, except Packages/, which is always copied
 #   --zip | --dmg          also make NAME.zip / NAME.dmg
 #   --runner FILE          a built STalkRunner executable (default: build it with `swift build -c release`)
 # Environment: HARDENED=1 (hardened runtime with the ad-hoc signature), STRIP=0 (keep symbols),
 #   ARCHS="arm64 x86_64" (universal binary), SIGN_IDENTITY, NOTARY_PROFILE.
 #
 # The project is copied to NAME.app/Contents/Resources/Project and loaded at launch like
-# `sys fileInDirectory:` (class files first, main.st last).
+# `sys fileInDirectory:` (packages first, class files next, main.st last). When the project has a stalk.lock,
+# the build stops unless Packages/ matches it (same check as `stalk pkg check`, without the collision check).
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 . "$here/lib.sh"
@@ -77,6 +78,7 @@ if [ -z "$runner" ]; then
 fi
 [ -x "$runner" ] || pk_die "runner not found: $runner"
 runner_dir="$(cd "$(dirname "$runner")" && pwd)"
+pk_check_packages "$runner" "$project"
 
 if [ -z "$out" ]; then
     if [ -f "$here/../Package.swift" ]; then out="$here/../dist"; else out="$PWD"; fi
@@ -96,6 +98,8 @@ rs=(-a --exclude '.*')
 [ -f "$project/.gitignore" ] && rs+=(--exclude-from "$project/.gitignore")
 for p in ${excludes[@]+"${excludes[@]}"}; do rs+=(--exclude "$p"); done
 rsync "${rs[@]}" "$project/" "$app/Contents/Resources/Project/" || pk_die "copying the project failed"
+# Packages/ always goes in, even when .gitignore lists it (dot files stay out).
+pk_copy_packages "$project" "$app/Contents/Resources/Project"
 (cd "$app/Contents/Resources/Project" && find . -type f | sed 's|^\./|    project: |' | sort)
 
 cat > "$app/Contents/Info.plist" <<PLIST

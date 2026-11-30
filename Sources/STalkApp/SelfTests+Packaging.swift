@@ -8,6 +8,7 @@ extension SelfTests {
         [
             .init("open-urls", openURLs),
             .init("export-app", exportApp),
+            .init("export-app-packages", exportAppWithPackages),
         ]
     }
 
@@ -70,6 +71,52 @@ extension SelfTests {
                     "the exported application starts and opens its window", output)
         } catch {
             t.fail("export failed: \(error)")
+        }
+    }
+
+    /// A project with a package (Examples/27_Packages) whose .gitignore lists Packages/: the package is bundled anyway
+    /// and loaded by the application; a package that differs from stalk.lock stops the export.
+    static func exportAppWithPackages(_ t: STSelfTest) {
+        guard AppExporter.locate() != nil else { t.skip("no STalkRunner / make-app.sh next to this build (run `swift build`)"); return }
+        let fm = FileManager.default
+        let example = fm.currentDirectoryPath + "/Examples/27_Packages"
+        guard fm.fileExists(atPath: example) else { t.skip("Examples/27_Packages not found (run from the repository root)"); return }
+        let work = fm.temporaryDirectory.appendingPathComponent("stalk-export-pkg-\(ProcessInfo.processInfo.processIdentifier)").path
+        try? fm.removeItem(atPath: work)
+        defer { try? fm.removeItem(atPath: work) }
+        let project = work + "/Greetings"
+        try? fm.createDirectory(atPath: work, withIntermediateDirectories: true)
+        try? fm.copyItem(atPath: example, toPath: project)
+        try? "Packages/\n".write(toFile: project + "/.gitignore", atomically: true, encoding: .utf8)
+        let script = work + "/check.st"
+        try? """
+        | w |
+        w := NSWindow alloc initWithContentRect: (100 @ 100 extent: 320 @ 120)
+            styleMask: 15 backing: 2 defer: false.
+        w setReleasedWhenClosed: false.
+        w setTitle: ((GRGreeter language: 'en') greet: 'App').
+        w makeKeyAndOrderFront: nil.
+        'packages' gr_shout
+        """.write(toFile: script, atomically: true, encoding: .utf8)
+        do {
+            let app = try AppExporter.export(project: project, name: "Greetings", outputDirectory: work + "/out")
+            t.check(fm.fileExists(atPath: app + "/Contents/Resources/Project/Packages/Greeting/Greeting.st"),
+                    "Packages/ is bundled although .gitignore lists it")
+            t.check(fm.fileExists(atPath: app + "/Contents/Resources/Project/stalk.lock"), "stalk.lock is bundled")
+            let (status, output) = run(app + "/Contents/MacOS/Greetings", ["--selfcheck", "--script", script])
+            t.check(status == 0 && output.contains("window=\"Hello, App!\"") && output.contains("script='PACKAGES!'"),
+                    "the application loads the package", output)
+        } catch {
+            t.fail("export failed: \(error)")
+        }
+        // A modified package stops the export with a clear message.
+        try? "\"edited\"\n".write(toFile: project + "/Packages/Greeting/Greeting.st", atomically: true, encoding: .utf8)
+        do {
+            _ = try AppExporter.export(project: project, name: "Greetings2", outputDirectory: work + "/out")
+            t.fail("a modified package was exported")
+        } catch {
+            t.check("\(error)".contains("Packages/Greeting differs from stalk.lock") && "\(error)".contains("do not match stalk.lock"),
+                    "a package that differs from stalk.lock stops the export", "\(error)")
         }
     }
 

@@ -1,6 +1,7 @@
 import AppKit
 import STalkBuilder
 import STalkKit
+import STalkPackagesUI
 import STalkSwiftUIX
 import STalkUI
 import UniformTypeIdentifiers
@@ -34,6 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         STalkBuilder.install()
         NSApp.mainMenu = STalkMenus.buildMainMenu(appName: "s-talk", openAction: #selector(openDocument(_:)), newAction: #selector(newWorkspace(_:)))
         AppExporter.installMenuItem()
+        STalkPackagesUI.install()
         // The debugger: on, except for --selftest runs and STALK_DEBUGGER=0 (`sys debugOnError: true` still enables it).
         if STalk.debuggerEnabledAtLaunch() { STalk.shared.enableDebugger() }
         launched = true

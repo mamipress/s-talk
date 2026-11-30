@@ -133,3 +133,15 @@ pk_finish() {
     if [ -n "$archive" ]; then pk_note "archive"; pk_archive "$app" "$archive"; fi
     pk_note "done: $app ($(du -sh "$app" | cut -f1))"
 }
+
+# pk_check_packages <STalkRunner> <project>: stops when stalk.lock and Packages/ disagree (missing or modified packages).
+pk_check_packages() {
+    [ -f "$2/stalk.lock" ] || [ -d "$2/Packages" ] || return 0
+    "$1" --check-packages "$2" || pk_die "the packages of $2 do not match stalk.lock (run \`stalk pkg check\` and \`stalk pkg install\` in the project)"
+}
+
+# pk_copy_packages <project> <destination project folder>: Packages/ without dot files, whatever .gitignore says.
+pk_copy_packages() {
+    [ -d "$1/Packages" ] || return 0
+    rsync -a --delete --exclude '.*' "$1/Packages/" "$2/Packages/" || pk_die "copying Packages/ failed"
+}

@@ -42,6 +42,8 @@ public final class STInterpreter {
     public internal(set) var currentFile: String?
     /// Identifies the current file load (see `removeStaleExtensions`).
     var loadStamp = 0
+    /// Load groups by resolved root (project roots, `fileInDirectory:` folders): who defines which name.
+    var loadGroups: [String: STLoadGroup] = [:]
     private var adhocSites: [String: SendSite] = [:]
     /// Source name of the unit being run (for `sys fileIn:` relative paths etc.).
     public var currentDirectory: String = FileManager.default.currentDirectoryPath

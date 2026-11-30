@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 import STalkUI
 
 /// The inspector: Identity, Layout, Properties and Events of the selection, generated from the component descriptor.

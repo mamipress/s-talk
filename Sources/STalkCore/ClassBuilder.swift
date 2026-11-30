@@ -254,6 +254,9 @@ extension STInterpreter {
             class_replaceMethod(target, sel, tr.imp, types)
         } else if !class_addMethod(target, sel, tr.imp, types) {
             // The class itself already implements it (extension of an existing method).
+            if !info.isSmalltalkDefined, let f = currentFile, let pkg = packageOwning(file: f) {
+                throw makeError(STRuntimeError.self, packageReplacementMessage(info.name, selector, classSide, pkg))
+            }
             if let m = class_getInstanceMethod(target, sel) { tr.originalIMP = method_getImplementation(m) }
             warningHandler("\(classSide ? "+" : "-")[\(info.name) \(selector)] replaces an existing Objective-C method")
             class_replaceMethod(target, sel, tr.imp, types)

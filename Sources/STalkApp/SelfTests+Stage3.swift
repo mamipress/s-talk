@@ -14,6 +14,7 @@ extension SelfTests {
             .init("project-editor", projectEditor),
             .init("project-watch", projectWatch),
             .init("project-arg", projectArg),
+            .init("project-collision", projectCollision),
             .init("nib-load", nibLoad),
             .init("browser-smalltalk-class", browserSmalltalkClass),
             .init("inspector-slots", inspectorSlots),
@@ -281,6 +282,37 @@ extension SelfTests {
         t.check(pw.editor.string == local && pw.isDirty, "an editor with unsaved changes keeps them when the file changes on disk")
         t.snapshot(pw.window, "project-watch")
         (counter as? NSObject).flatMap { try? STalk.shared.interpreter.send($0, "window", []) as? NSWindow }?.close()
+    }
+
+    /// Two files defining one name (STAGE7-PACKAGES-DESIGN 8): shown in the lower pane at load and on Accept.
+    static func projectCollision(_ t: STSelfTest) {
+        let dir = (NSTemporaryDirectory() as NSString).appendingPathComponent("stalk-selftest-collision-\(getpid())")
+        try? FileManager.default.removeItem(atPath: dir)
+        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        func path(_ f: String) -> String { (dir as NSString).appendingPathComponent(f) }
+        writeFile(path("A.st"), "NSObject subclass: STColA [ who [ ^ 'A' ] ]\n")
+        writeFile(path("B.st"), "NSObject subclass: STColB [ ]\n")
+        writeFile(path("C1.st"), "NSObject subclass: STColDup [ ]\n")
+        writeFile(path("C2.st"), "NSObject subclass: STColDup [ ]\n")
+        let pw = STalk.shared.openProject(dir)
+        t.pump(0.3)
+        let text = pw.output.plainText
+        t.check(text.contains("NameCollision: STColDup is defined in both C1.st:1 and C2.st:1"), "the load-time collision is in the lower pane", text)
+        t.check(text.contains("1 error(s)"), "the load summary counts it", text)
+        t.check(NSClassFromString("STColDup") == nil && NSClassFromString("STColA") != nil, "neither colliding file was loaded; the others were")
+        // Accept a file that would define a class of another file: rejected, nothing applied, the name selected.
+        pw.open(file: path("B.st"), select: nil)
+        let edited = "NSObject subclass: STColB [ ]\nNSObject subclass: STColA [ who [ ^ 'B' ] ]\n"
+        pw.editor.insertText(edited, replacementRange: NSRange(location: 0, length: (pw.editor.string as NSString).length))
+        let err = pw.accept()
+        t.check(err is STNameCollision, "Accept reports the collision", err?.fullDescription ?? "none")
+        t.check(pw.output.plainText.contains("STColA is defined in both A.st:1 and B.st:2; remove it from A.st and save A.st first"),
+                "the message names both places and what to do", pw.output.plainText)
+        t.check(selectedText(pw.editor) == "STColA" && pw.editor.selectedRange().location == (edited as NSString).range(of: "STColA").location,
+                "the class name in the accepted file is selected", "\(pw.editor.selectedRange())")
+        t.check(STalk.shared.interpreter.printString(ev(t, "STColA new who")) == "'A'", "the definition from A.st is kept")
+        t.snapshot(pw.window, "project-collision")
+        pw.window?.close()
     }
 
     static func projectArg(_ t: STSelfTest) {

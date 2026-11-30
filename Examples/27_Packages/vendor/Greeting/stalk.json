@@ -1,0 +1,7 @@
+{
+  "description": "Greetings in a few languages (the package of chapter 27)",
+  "license": "MIT",
+  "name": "Greeting",
+  "prefix": ["GR"],
+  "version": "1.0.0"
+}

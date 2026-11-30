@@ -9,9 +9,11 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "STalkCore", targets: ["STalkCore"]),
+        .library(name: "STalkPackages", targets: ["STalkPackages"]),
         .library(name: "STalkKit", targets: ["STalkKit"]),
         .library(name: "STalkUI", targets: ["STalkUI"]),
         .library(name: "STalkBuilder", targets: ["STalkBuilder"]),
+        .library(name: "STalkPackagesUI", targets: ["STalkPackagesUI"]),
         .library(name: "STalkSwiftUIX", targets: ["STalkSwiftUIX"]),
         .executable(name: "STalkApp", targets: ["STalkApp"]),
         .executable(name: "STalkRunner", targets: ["STalkRunner"]),
@@ -29,15 +31,19 @@ let package = Package(
             linkerSettings: [.linkedLibrary("ffi"), .linkedFramework("Foundation")]
         ),
         .target(name: "STalkCore", dependencies: ["STShim"]),
-        .executableTarget(name: "stalk", dependencies: ["STalkCore"], linkerSettings: bigStack),
-        .executableTarget(name: "stalk-test", dependencies: ["STalkCore"], linkerSettings: bigStack),
+        // Packages: resolution, fetching (git, zip, path), stalk pkg. Loading packages is in STalkCore (the runner does not link this).
+        .target(name: "STalkPackages", dependencies: ["STalkCore"]),
+        .executableTarget(name: "stalk", dependencies: ["STalkCore", "STalkPackages"], linkerSettings: bigStack),
+        .executableTarget(name: "stalk-test", dependencies: ["STalkCore", "STalkPackages"], linkerSettings: bigStack),
         // AppKit tools (workspace, inspector, class browser, embedding API). STalkCore stays AppKit-free.
         .target(name: "STalkKit", dependencies: ["STalkCore", "STShim"], linkerSettings: [.linkedFramework("AppKit")]),
         // Stage 4: .stui model + registry + runtime loader (no builder), the builder editor, and the SwiftUIX adapters.
         .target(name: "STalkUI", dependencies: ["STalkKit", "STalkCore"], linkerSettings: [.linkedFramework("AppKit")]),
         .target(name: "STalkBuilder", dependencies: ["STalkUI", "STalkKit", "STalkCore"]),
+        // Stage 7: the Packages window of the IDE (fetching code stays out of the distribution runner).
+        .target(name: "STalkPackagesUI", dependencies: ["STalkKit", "STalkPackages", "STalkCore"]),
         .target(name: "STalkSwiftUIX", dependencies: ["STalkUI", .product(name: "SwiftUIX", package: "SwiftUIX")]),
-        .executableTarget(name: "STalkApp", dependencies: ["STalkKit", "STalkUI", "STalkBuilder", "STalkSwiftUIX"], linkerSettings: bigStack),
+        .executableTarget(name: "STalkApp", dependencies: ["STalkKit", "STalkUI", "STalkBuilder", "STalkSwiftUIX", "STalkPackages", "STalkPackagesUI"], linkerSettings: bigStack),
         // Runtime of applications made with s-talk (Packaging/make-app.sh): no IDE main menu, no UI builder.
         .executableTarget(name: "STalkRunner", dependencies: ["STalkKit", "STalkUI", "STalkSwiftUIX"], linkerSettings: bigStack),
         .executableTarget(name: "EmbedDemo", dependencies: ["STalkKit"], path: "Examples/23_EmbedDemo", linkerSettings: bigStack),

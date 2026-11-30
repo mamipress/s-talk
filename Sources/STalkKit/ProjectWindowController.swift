@@ -4,7 +4,7 @@ import STalkCore
 /// One row of the project outline: a file, a class (definition or extension) or a method.
 @MainActor
 public final class ProjectOutlineItem: NSObject {
-    public enum Kind { case file, klass, method, document }
+    public enum Kind { case file, klass, method, document, section, package }
     public let kind: Kind
     public let title: String
     public let path: String
@@ -14,6 +14,10 @@ public final class ProjectOutlineItem: NSObject {
     public let isClassSide: Bool
     public internal(set) var children: [ProjectOutlineItem] = []
     public internal(set) var hasError = false
+    /// The package a row belongs to (rows of the Packages section).
+    public internal(set) var packageName: String?
+    /// Secondary text after the title (a package's state).
+    public internal(set) var note: String?
 
     init(kind: Kind, title: String, path: String, range: NSRange? = nil, selector: String? = nil, isClassSide: Bool = false) {
         self.kind = kind; self.title = title; self.path = path; self.range = range; self.selector = selector; self.isClassSide = isClassSide
@@ -30,6 +34,14 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
     public let outlineView = NSOutlineView()
     private unowned let stalk: STalk
     private let fileLabel = NSTextField(labelWithString: "")
+    /// Banner above the editor for files of a package (ProjectWindowController+Packages.swift).
+    let packageBanner = BannerView(symbol: "shippingbox")
+    /// Banner for things to do after a package change (e.g. classes that stay loaded after a removal).
+    let noticeBanner = BannerView(symbol: "exclamationmark.triangle", dismissible: true)
+    /// State of the project's packages, by name (refreshed with the outline).
+    public internal(set) var packageStatuses: [String: STPackageStatus] = [:]
+    /// Asks before an edit of a package file is accepted (tests); answers true to change the file.
+    public var packageEditConfirmation: ((String) -> Bool)?
     public private(set) var items: [ProjectOutlineItem] = []
     public private(set) var currentFile: String?
     /// Unsaved editor text of files that are not shown at the moment.
@@ -110,10 +122,13 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
         editorSplit.addArrangedSubview(lower)
         editorSplit.setHoldingPriority(.defaultLow - 1, forSubviewAt: 0)
 
-        let right = NSStackView(views: [bar, editorSplit])
+        packageBanner.isHidden = true
+        noticeBanner.isHidden = true
+        let right = NSStackView(views: [bar, noticeBanner, packageBanner, editorSplit])
         right.orientation = .vertical
         right.spacing = 0
-        for v in [bar, editorSplit] { v.translatesAutoresizingMaskIntoConstraints = false; v.widthAnchor.constraint(equalTo: right.widthAnchor).isActive = true }
+        right.detachesHiddenViews = true
+        for v in [bar, noticeBanner, packageBanner, editorSplit] { v.translatesAutoresizingMaskIntoConstraints = false; v.widthAnchor.constraint(equalTo: right.widthAnchor).isActive = true }
 
         let main = NSSplitView()
         main.isVertical = true
@@ -136,7 +151,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
             MainActor.assumeIsolated { self?.textChanged() }
         }
         project.onReload = { [weak self] path, error in MainActor.assumeIsolated { self?.fileReloaded(path, error) } }
-        window.center()
+        placeAtTopLeft(window)
         refreshOutline()
         if let first = project.files.first(where: { ($0 as NSString).lastPathComponent != "main.st" }) ?? project.files.first {
             open(file: first, select: nil)
@@ -187,6 +202,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
     public func acceptAll() -> Bool {
         var ok = true
         for (path, text) in unsaved where path != currentFile {
+            guard confirmPackageEdit(path) else { ok = false; continue }
             do { try text.write(toFile: path, atomically: true, encoding: .utf8) } catch {
                 output.append("could not save \(path): \(error.localizedDescription)\n", style: .error)
                 ok = false
@@ -194,11 +210,25 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
             }
             unsaved[path] = nil
             project.noteApplied(path, text: text)
-            if let e = project.reload(path, report: false) { output.append(e.report + "\n", style: .error); ok = false }
+            if let e = project.reload(path, report: false) { output.appendError(e); ok = false }
         }
         if isDirty { if accept() != nil || isDirty { ok = false } }
         refreshOutline()
         return ok
+    }
+
+    // MARK: placement
+
+    private static var nextTopLeft = NSPoint.zero
+
+    /// Project windows start at the top left of the screen (later ones cascade), so that the windows the
+    /// project's own UI opens in the centre are not covered.
+    private func placeAtTopLeft(_ window: NSWindow) {
+        let others = NSApp.windows.contains { $0 !== window && $0.isVisible && $0.windowController is ProjectWindowController }
+        if !others || Self.nextTopLeft == .zero, let vf = (NSScreen.main ?? window.screen)?.visibleFrame {
+            Self.nextTopLeft = NSPoint(x: vf.minX + 16, y: vf.maxY - 16)
+        }
+        Self.nextTopLeft = window.cascadeTopLeft(from: Self.nextTopLeft)
     }
 
     // MARK: files
@@ -214,6 +244,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
             currentFile = full
             fileLabel.stringValue = relative(full)
             window?.representedURL = URL(fileURLWithPath: full)
+            updatePackageBanner()
         }
         if let r = range, NSMaxRange(r) <= (editor.string as NSString).length {
             editor.setSelectedRange(r)
@@ -222,7 +253,14 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
         window?.makeFirstResponder(editor)
     }
 
-    private func setEditorText(_ text: String) {
+    func clearCurrentFile() {
+        currentFile = nil
+        fileLabel.stringValue = ""
+        window?.representedURL = nil
+        updatePackageBanner()
+    }
+
+    func setEditorText(_ text: String) {
         loadingText = true
         editor.string = text
         editor.highlightNow()
@@ -230,7 +268,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
         loadingText = false
     }
 
-    private func relative(_ path: String) -> String {
+    func relative(_ path: String) -> String {
         path.hasPrefix(project.root + "/") ? String(path.dropFirst(project.root.count + 1)) : path
     }
 
@@ -244,6 +282,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
     @discardableResult
     public func accept() -> STError? {
         guard let path = currentFile else { NSSound.beep(); return nil }
+        guard confirmPackageEdit(path) else { return nil }
         let text = editor.string
         do { try text.write(toFile: path, atomically: true, encoding: .utf8) } catch {
             output.append("could not save \(path): \(error.localizedDescription)\n", style: .error)
@@ -267,7 +306,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
 
     /// Shows an error and selects its position when it lies in the file shown in the editor.
     private func show(_ e: STError, file: String) {
-        output.append(e.report + "\n", style: .error)
+        output.appendError(e)
         guard file == currentFile else { return }
         let src = SourceFile(name: "", text: editor.string)
         var offset: Int? = nil
@@ -282,7 +321,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
         editor.scrollRangeToVisible(r)
     }
 
-    private func tokenRange(at u16: Int) -> NSRange {
+    func tokenRange(at u16: Int) -> NSRange {
         let ns = editor.string as NSString
         guard u16 < ns.length else { return NSRange(location: min(u16, ns.length), length: 0) }
         var end = u16
@@ -384,7 +423,13 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
 
     @objc func clearOutput(_ sender: Any?) { output.clear() }
 
-    @objc func outlineDoubleClicked(_ sender: Any?) { selectionChanged() }
+    @objc func outlineDoubleClicked(_ sender: Any?) {
+        if let i = outlineView.item(atRow: outlineView.clickedRow) as? ProjectOutlineItem, i.kind == .package || i.kind == .section {
+            stalk.packagesWindowOpener?(self, i.kind == .package ? i.packageName : nil)
+            return
+        }
+        selectionChanged()
+    }
 
     // MARK: CodeEvaluationHost (Do it / Print it in the project editor)
 
@@ -396,36 +441,57 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
 
     /// Rebuilds the outline from the files on disk (unsaved text of the current file is used for it).
     public func refreshOutline() {
-        let expanded = Set(items.filter { outlineView.isItemExpanded($0) }.map { $0.path })
-        let selected = (outlineView.item(atRow: outlineView.selectedRow) as? ProjectOutlineItem).map { ($0.path, $0.title, $0.kind) }
-        items = project.files.map { path in
-            let file = ProjectOutlineItem(kind: .file, title: relative(path), path: path)
-            let text = path == currentFile ? editor.string : ((try? String(contentsOfFile: path, encoding: .utf8)) ?? "")
-            let (classes, error) = STOutline.parse(text, name: (path as NSString).lastPathComponent)
-            file.hasError = error != nil
-            file.children = classes.map { c in
-                let title = c.isExtension ? "\(c.name)\(c.isClassExtension ? " class" : "") extend" : c.name
-                let ci = ProjectOutlineItem(kind: .klass, title: title, path: path, range: c.range)
-                ci.children = c.methods.map {
-                    ProjectOutlineItem(kind: .method, title: ($0.isClassSide && !c.isClassExtension ? "class " : "") + $0.selector, path: path,
-                                       range: $0.range, selector: $0.selector, isClassSide: $0.isClassSide)
-                }
-                return ci
-            }
-            return file
-        } + documentFiles().map { ProjectOutlineItem(kind: .document, title: relative($0), path: $0) }
-        outlineView.reloadData()
-        for f in items where expanded.contains(f.path) || expanded.isEmpty {
-            outlineView.expandItem(f)
-            for c in f.children { outlineView.expandItem(c) }
+        func keys(_ list: [ProjectOutlineItem]) -> [String] {
+            list.flatMap { i in (outlineView.isItemExpanded(i) ? [i.key] : []) + keys(i.children) }
         }
+        func allKeys(_ list: [ProjectOutlineItem]) -> [String] { list.flatMap { [$0.key] + allKeys($0.children) } }
+        let first = items.isEmpty
+        let expanded = Set(keys(items)), known = Set(allKeys(items))
+        let selected = (outlineView.item(atRow: outlineView.selectedRow) as? ProjectOutlineItem).map { ($0.path, $0.title, $0.kind) }
+        refreshPackageStatuses()
+        let appFiles = project.files.filter { STProjectLayout.packageName(ofFile: $0, root: project.root) == nil }
+        items = appFiles.map { fileItem($0) } + documentFiles().map { ProjectOutlineItem(kind: .document, title: relative($0), path: $0) }
+        if let section = packagesSection() { items.append(section) }
+        outlineView.reloadData()
+        func expand(_ list: [ProjectOutlineItem]) {
+            for i in list where !i.children.isEmpty {
+                let byDefault = i.packageName == nil ? i.kind != .method : i.kind == .section || i.kind == .package || i.kind == .file
+                if first ? byDefault : (expanded.contains(i.key) || (!known.contains(i.key) && byDefault)) {
+                    outlineView.expandItem(i)
+                }
+                expand(i.children)
+            }
+        }
+        expand(items)
         if let s = selected, let row = rowFor(path: s.0, title: s.1, kind: s.2) {
             loadingSelection = true
             outlineView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
             loadingSelection = false
         }
+        updatePackageBanner()
+        NotificationCenter.default.post(name: ProjectWindowController.packagesMayHaveChanged, object: self)
+    }
+
+    /// A file row with its classes and methods (parsed from the editor text for the current file).
+    func fileItem(_ path: String, title: String? = nil) -> ProjectOutlineItem {
+        let file = ProjectOutlineItem(kind: .file, title: title ?? relative(path), path: path)
+        let text = path == currentFile ? editor.string : ((try? String(contentsOfFile: path, encoding: .utf8)) ?? "")
+        let (classes, error) = STOutline.parse(text, name: (path as NSString).lastPathComponent)
+        file.hasError = error != nil
+        file.children = classes.map { c in
+            let title = c.isExtension ? "\(c.name)\(c.isClassExtension ? " class" : "") extend" : c.name
+            let ci = ProjectOutlineItem(kind: .klass, title: title, path: path, range: c.range)
+            ci.children = c.methods.map {
+                ProjectOutlineItem(kind: .method, title: ($0.isClassSide && !c.isClassExtension ? "class " : "") + $0.selector, path: path,
+                                   range: $0.range, selector: $0.selector, isClassSide: $0.isClassSide)
+            }
+            return ci
+        }
+        return file
     }
     private var loadingSelection = false
+
+    var stalkDocumentExtensions: [String] { Array(stalk.documentOpeners.keys) }
 
     /// Non-source documents of the project that a registered opener handles (`.stui` → the UI builder).
     private func documentFiles() -> [String] {
@@ -433,7 +499,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
         guard !exts.isEmpty, let en = FileManager.default.enumerator(atPath: project.root) else { return [] }
         var found: [String] = []
         while let rel = en.nextObject() as? String {
-            if rel.hasPrefix(".") || rel.contains("/.") { continue }
+            if rel.hasPrefix(".") || rel.contains("/.") || rel.hasPrefix(STProjectLayout.packagesFolder + "/") { continue }
             if exts.contains((rel as NSString).pathExtension) { found.append((project.root as NSString).appendingPathComponent(rel)) }
         }
         return found.sorted()
@@ -457,7 +523,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
             setEditorText(text)
             editor.setSelectedRange(NSRange(location: min(sel.location, (text as NSString).length), length: 0))
         }
-        if let e = err { output.append(e.report + "\n", style: .error) }
+        if let e = err { output.appendError(e) }
         refreshOutline()
         return err
     }
@@ -471,16 +537,19 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
 
     /// Indented outline text (selftests): "File.st", "  Class", "    selector".
     public var outlineLines: [String] {
-        items.flatMap { f in [f.title + (f.hasError ? " (syntax error)" : "")] + f.children.flatMap { c in ["  " + c.title] + c.children.map { "    " + $0.title } } }
+        func lines(_ list: [ProjectOutlineItem], _ indent: String) -> [String] {
+            list.flatMap { i in [indent + i.title + (i.hasError ? " (syntax error)" : "") + (i.note.map { " (\($0))" } ?? "")] + lines(i.children, indent + "  ") }
+        }
+        return lines(items, "")
     }
 
     /// Selects a method in the outline (which shows and selects it in the editor). False if not found.
     @discardableResult
     public func selectMethod(_ selector: String, classSide: Bool = false, inFile file: String? = nil) -> Bool {
-        for f in items where file == nil || (f.path as NSString).lastPathComponent == file {
+        for f in allFileItems where file == nil || (f.path as NSString).lastPathComponent == file {
             for c in f.children {
                 if let m = c.children.first(where: { $0.selector == selector && $0.isClassSide == classSide }) {
-                    outlineView.expandItem(f); outlineView.expandItem(c)
+                    expandAncestors(of: f); outlineView.expandItem(f); outlineView.expandItem(c)
                     let row = outlineView.row(forItem: m)
                     guard row >= 0 else { return false }
                     outlineView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
@@ -505,6 +574,8 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
 
     public func outlineView(_ outlineView: NSOutlineView, viewFor tableColumn: NSTableColumn?, item: Any) -> NSView? {
         guard let i = item as? ProjectOutlineItem else { return nil }
+        if i.kind == .section { return sectionCell(i) }
+        if i.kind == .package { return packageCell(i) }
         let id = NSUserInterfaceItemIdentifier("cell")
         let cell: NSTableCellView
         if let c = outlineView.makeView(withIdentifier: id, owner: self) as? NSTableCellView { cell = c } else {
@@ -525,19 +596,31 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
                 tf.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
             ])
         }
-        cell.textField?.stringValue = i.title + (i.hasError ? "  ⚠︎" : "")
-        cell.textField?.font = i.kind == .method ? .monospacedSystemFont(ofSize: 11, weight: .regular) : .systemFont(ofSize: 12, weight: i.kind == .klass ? .semibold : .regular)
+        let font: NSFont = i.kind == .method ? .monospacedSystemFont(ofSize: 11, weight: .regular)
+            : .systemFont(ofSize: 12, weight: i.kind == .klass || i.kind == .package ? .semibold : .regular)
+        cell.textField?.font = font
         cell.textField?.textColor = i.hasError ? .systemRed : .labelColor
+        cell.textField?.stringValue = i.title + (i.hasError ? "  ⚠︎" : "")
+
         let symbol: String
         switch i.kind {
         case .file: symbol = "doc.text"
         case .klass: symbol = "cube"
         case .method: symbol = i.isClassSide ? "c.square" : "m.square"
         case .document: symbol = "macwindow"
+        case .package: symbol = "shippingbox"
+        case .section: symbol = "folder"
         }
         cell.imageView?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
         cell.imageView?.contentTintColor = i.kind == .klass ? .systemBrown : .secondaryLabelColor
         return cell
+    }
+
+    public func outlineView(_ outlineView: NSOutlineView, isGroupItem item: Any) -> Bool {
+        (item as? ProjectOutlineItem)?.kind == .section
+    }
+    public func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool {
+        (item as? ProjectOutlineItem)?.kind != .section
     }
 
     public func outlineViewSelectionDidChange(_ notification: Notification) {
@@ -550,6 +633,7 @@ public final class ProjectWindowController: NSWindowController, NSWindowDelegate
             stalk.documentOpeners[(i.path as NSString).pathExtension]?(i.path)
             return
         }
+        if i.kind == .section || i.kind == .package { return }
         open(file: i.path, select: i.range)
     }
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 /// A JSON value with a deterministic writer (sorted keys, two-space indentation, scalar arrays on one line)
-/// and a parser that reports line and column. `.stui` files are read and written only through this type,
+/// and a parser that reports line and column. `.stui`, `stalk.json` and `stalk.lock` are read and written only through this type,
 /// so saving an unchanged document reproduces the bytes the builder wrote.
 public enum JSONValue: Equatable {
     case null

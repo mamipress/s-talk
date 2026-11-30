@@ -28,7 +28,7 @@ Message precedence: unary > binary > keyword. Statements are separated by `.`, c
   `nil class` is `UndefinedObject`.
 - Exceptions only unwind: `on:do:` `ensure:` `ifCurtailed:` `signal` `signal:` `return:` `retry` `pass`. There is no `resume:`.
   `ensure:` blocks run before the handler. Exception sets: `ZeroDivide, KeyNotFound`.
-- Hierarchy: `Exception` ─ `Error` ─ (`ZeroDivide` `MessageNotUnderstood` `SyntaxError` `ObjCException` `CocoaError` `TypeMismatch`
+- Hierarchy: `Exception` ─ `Error` ─ (`ZeroDivide` `MessageNotUnderstood` `SyntaxError` (─ `NameCollision`) `ObjCException` `CocoaError` `TypeMismatch`
   `IndexOutOfBounds` `KeyNotFound` `BlockCannotReturn`), `Exception` ─ `Interrupted` (⌘.; not caught by `on: Error do:`).
   `Error subclass: MyError [ ]` defines your own exception.
 - The debugger (section 8) stops **before unwinding** on an error that no `on:do:` catches. From the stopped frame you can
@@ -196,10 +196,149 @@ NSString class extend [ hello [ ^ 'hello' ] ]
 
 - `sys fileIn: 'Counter.st'` / `stalk Counter.st`: evaluates definitions and statements from top to bottom.
 - `sys fileInDirectory: 'MyApp'` / `stalk MyApp` / File ▸ Open Project… in STalkApp / `STalkApp MyApp`:
-  reads `*.st` recursively, superclasses first, and runs `main.st` last.
+  reads the packages in `Packages/` first (see "Packages" below), then `*.st` recursively, superclasses first, and runs
+  `main.st` last.
 - A project watches its files and reloads the ones that change. **A reload applies only class definitions and extends;
   it does not run top-level statements again.** If it fails, the previous definitions stay.
-- The project window of the IDE: an outline (files / classes / methods), Accept (⌘S: save and apply), an error pane, New Class….
+- **Name collisions**: when two files of one project (of one folder, for `sys fileInDirectory:`) define a class with the same
+  name, or the same method on the same side of the same class (`extend` and `extend`, or `extend` and a class body), it is an
+  error (`NameCollision`).
+  - On loading: neither file is loaded (unrelated files are). The error shows both places:
+    `Helper is defined in both LibA/A.st:1 and LibB/B.st:1`, `NSString>>shout is defined in both …`, `NSString class>>hello …`.
+    `stalk MyApp` exits non-zero.
+  - On a reload, an Accept, or `sys fileIn:` of a file inside the project: nothing is applied; the previous definitions stay.
+  - To move a class to another file, first remove it from the old file and save that, then save the new one (the other
+    order is an error).
+  - Overlaps inside one file, redefinitions in the workspace, and redefinitions from another project or from a file outside
+    the project still work as before: the later one wins.
+- The project window of the IDE: an outline (files / classes / methods; packages in a "Packages" section below: package → file →
+  class → method), Accept (⌘S: save and apply), an error pane, New Class…. Both places of a name collision error (`A.st:1` and
+  `B.st:2`) open with a click.
+- A subfolder with its own `stalk.json` (for example the source of a package kept next to the project) is not read as part of
+  the project.
+
+### Packages
+
+Packages bring classes and extensions written by others into the project's `Packages/` folder. There is no central registry:
+a package is named by a Git URL and a tag, a ZIP archive, or a local folder.
+
+```
+MyApp/
+    stalk.json        the dependencies (written by hand or by stalk pkg add)
+    stalk.lock        what was installed (written by stalk pkg; commit it)
+    main.st
+    Packages/         the installed packages (committing them is recommended)
+        DateKit/
+            stalk.json
+            DateKit.st
+```
+
+**`stalk.json`** (the same format for applications and packages; JSON with sorted keys; a file written by s-talk is
+byte-identical after reading and writing it again):
+
+```json
+{
+  "dependencies": {
+    "DateKit": { "git": "https://github.com/someone/stalk-datekit", "version": "^1.2.0" },
+    "Pinned": { "git": "https://github.com/someone/pinned", "rev": "main" },
+    "Zipped": { "zip": "https://example.com/zipped-1.0.zip" },
+    "Local": { "path": "../shared/Local" }
+  },
+  "description": "…", "license": "MIT", "name": "Contacts", "prefix": ["CT"], "stalk": ">=0.5", "version": "1.0.0"
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `name` | The package name (its folder name below `Packages/`). Starts with a letter or digit; letters, digits, `-` and `_`. Must match the name it is required by |
+| `version` | `major.minor.patch`. Corresponds to the Git tag `v1.2.0` or `1.2.0` |
+| `dependencies` | name → source: `git` + `version` (a range), `git` + `rev` (pinned to a commit, tag or branch), `zip` (a URL or a local file), or `path` (a local folder) |
+| `stalk` | The s-talk versions it needs (the current version is `0.5.0`) |
+| `description` `license` `prefix` | Description, licence, class-name prefix (recorded only, for now) |
+
+- Version ranges: `^1.2.0` (from 1.2.0 up to, not including, 2.0.0; `^0.3.1` means 0.3.x and `^0.0.3` only 0.0.3), `~1.2.0`
+  (1.2.x), `>=1.0`, `1.2.3` (exactly that version).
+- One version per package name (classes are real ObjC classes, so a process has one class of a name). Requirements that cannot
+  be met together are an error when fetching, listing who requires which range. The resolver does not backtrack to look for
+  another combination.
+- A relative `path` and a local `zip` count from the project folder in the application's `stalk.json`, and from the package's
+  original folder inside a package that came from a `path`. Packages from Git or ZIP cannot have relative dependencies.
+
+**Commands** (run in the project folder, or pass `--project DIR`):
+
+| Command | What it does |
+|---|---|
+| `stalk pkg add <Git URL / ZIP URL or file / folder> [--version RANGE \| --rev REV] [--name NAME]` | Adds it to `stalk.json` and fetches it. Without a range, a Git package gets `^x.y.z` of its newest tag |
+| `stalk pkg install` | Makes `Packages/` match `stalk.json` and `stalk.lock` (locked versions; only missing packages are fetched) |
+| `stalk pkg update [NAME…]` | Moves packages (all, or the named ones) to the newest versions their ranges allow and rewrites the lock |
+| `stalk pkg remove NAME` | Removes it; an error while another package depends on it |
+| `stalk pkg list` | The installed packages and their state (`ok`, `modified locally`, `missing`, `not in stalk.lock`, `not required`, `not installed`) |
+| `stalk pkg check` | Without fetching: checks `stalk.lock` against `Packages/`, name collisions, and packages that replace ObjC methods. Exits non-zero on problems |
+
+- `--dry-run` shows the plan (packages added, updated, removed; new classes; extensions of existing classes such as Cocoa
+  classes; collisions; replacements) and changes nothing.
+- Before anything is written, the whole would-be project is checked for name collisions, and for package methods that would
+  replace a method an ObjC class already has (rule 7 below; the same test as loading). Either is listed under its own heading
+  (`Name collisions (nothing was changed):`, `Packages may not replace methods of Objective-C classes (nothing was changed):`),
+  and `Packages/`, `stalk.json` and `stalk.lock` are left untouched (non-zero exit). Writing builds everything in a temporary folder next to the
+  project and then swaps it in.
+- A package changed by hand (its files differ from the sha256 in `stalk.lock`) and a folder the lock does not know stop the
+  command before they would be replaced. `--force` replaces them.
+- Git packages need the `git` command (without it, the message points to the Command Line Tools). `zip` and `path` work without
+  `git`. Downloads are kept in `~/Library/Caches/s-talk/packages/` (`STALK_PACKAGE_CACHE` changes it).
+- A package may contain `.st`, `.stui` and resource files only. A package with Swift files or symbolic links is refused. Files
+  starting with a dot and a `Packages/` folder at the top of a package are not copied. ZIP archives with entries that point
+  outside the destination (`..`, absolute paths) or with symbolic links are refused. An archive that holds a single folder (the
+  GitHub layout) has the package inside that folder.
+- **Nothing from a package runs automatically, neither when it is fetched nor when it is loaded** (there are no install
+  scripts). The classes and extensions of a loaded package run with the same rights as the application.
+
+**Loading rules** (`stalk MyApp`, `sys fileInDirectory:`, opening it in the IDE, distributed apps; the same without `stalk pkg`):
+
+1. Each folder below `Packages/` is one package (without a `stalk.json`: a package without dependencies). Files directly in
+   `Packages/` belong to no package and are not read.
+2. Packages are read in dependency order (by the names in `dependencies` of their `stalk.json`), dependencies first. Inside a
+   package the usual order applies (superclasses first). A `main.st` inside a package is not special.
+3. **Package files apply definitions only (class definitions and `extend`); their top-level statements are not run.** If there
+   are some, the Transcript says `Base.st in package DateKit: 1 top-level statement not run`. A package that needs
+   initialisation provides a class method for its users to call (`DKCalendar setUp`, for example).
+4. Then the application's files are read as before (`main.st` last).
+5. A package listed in `stalk.lock` (without a lock: in the `dependencies` of the application's `stalk.json`) whose folder is
+   missing from `Packages/` (`package Greeting is not installed (it is listed in stalk.lock); run \`stalk pkg install\``: one error
+   naming all of them; packages that depend on them are not loaded either, and the same sentence says `so X is not loaded either`),
+   a dependency of a package missing from `Packages/` (`… depends on X, which is not in Packages/; run \`stalk pkg install\``), a
+   dependency cycle and an unreadable `stalk.json` below `Packages/` are errors. `sys fileInDirectory:` and `stalk MyApp` stop before running anything; the IDE
+   shows them in the error pane and loads the unrelated packages and the application.
+6. Name collisions are checked across all files of the packages and the application together.
+7. A package extension that would replace a method an ObjC class already has is an **error** (a warning in the application).
+   Nothing of that file is applied. The class side (`NSString class extend [ string [ … ] ]`) too. Extensions of classes defined in
+   s-talk (by another package or the application) are not affected. `stalk pkg` and the IDE's confirmation sheet find this with
+   the same test before anything is installed, and stop.
+
+- A package finds its own folder (for `.stui` files and resources) with a class variable set to
+  `sys currentFile stringByDeletingLastPathComponent` (part of the class definition, so it does run for packages), or with
+  `sys packageDirectory: 'DateKit'`.
+- Distributed apps (`Packaging/make-app.sh`, the Xcode App target, File ▸ Export as Application…) bundle `Packages/` even when
+  `.gitignore` lists it. When there is a `stalk.lock` and `Packages/` does not match it (missing or changed packages), no app is
+  made.
+
+**The IDE's Packages window** (File ▸ Packages…, for the front project; also a double-click on the Packages section of the outline):
+
+- A table of Name / Version / Source / Status. States: `ok`, `update available (x.y.z)`, `modified locally` (the files differ from the
+  sha256 in `stalk.lock`), `missing`, `not in stalk.lock`, `not required`, `collision`. Below it, the selected package's description,
+  license, source, classes, extensions (with the number of methods per class) and dependencies (Depends on / Required by).
+- Buttons: Add… / Remove / Check for Updates / Update / Update All / Install (the same as `stalk pkg` add / remove / update / install).
+  Install is enabled only when `stalk.json`, `stalk.lock` and `Packages/` disagree. Check for Updates lists the versions of Git
+  packages (network); opening the window does not check.
+- Fetching shows its progress and a Cancel button. Before anything is written, a sheet (Confirm Package Changes) shows the packages
+  added, updated and removed with their versions, new classes, extensions of existing (Cocoa) classes and name collisions (both places;
+  a click opens them) and replaced methods of Cocoa classes (the place; a click opens it). With a collision or a replacement, Apply
+  is disabled.
+- After Apply, added and updated packages are loaded at once (definitions only, with the same collision check as a reload). Removed
+  packages, and classes or methods an update dropped, stay in the running program until s-talk quits (classes cannot be unloaded);
+  the project window says so.
+- A package file opened in the editor shows a banner `Greeting 1.0.0 — a package file. Changes are lost when the package is updated.`
+  Accept asks first (Change Anyway / Cancel); after the change, the package is `modified locally`.
 
 ## 7. `sys` and the built-in objects
 
@@ -222,7 +361,8 @@ NSString class extend [ hello [ ^ 'hello' ] ]
 | `sys objcSend: #sel to: obj withArguments: {…}` | Sends through the ObjC runtime (bypassing the Smalltalk tables) |
 | `sys methodTypes: #sel for: obj` | The type encoding |
 | `sys millisecondsToRun: [...]` / `sys runLoopFor: secs` | Timing / runs the run loop |
-| `sys physFootprint` / `sys currentFile` / `sys version` | Memory / the file being loaded / the version |
+| `sys physFootprint` / `sys currentFile` / `sys version` | Memory / the file being loaded / the version (`s-talk 0.5.0`; the same version is compared with `stalk` in `stalk.json`) |
+| `sys packageDirectory: 'DateKit'` | The path of `Packages/DateKit` of the loaded project; an error if there is none |
 | `sys isBundledApp` | true inside an app made with `Packaging/make-app.sh` (false in the IDE and the CLI) |
 | `sys resourcePath` | The project folder. In a distributed app, `Contents/Resources/Project` in the bundle (treat it as read-only). Otherwise the folder of the file being loaded, or the working directory |
 | `sys applicationSupportDirectory` | Returns `~/Library/Application Support/<bundle ID>/` (creating it if needed). Without a bundle ID (the IDE started with `swift run`, the CLI) it uses the process name. The place for data an app keeps behind the scenes |

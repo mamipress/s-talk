@@ -16,6 +16,8 @@
 		1291970EAC93F1801AD467F5 = {isa = PBXBuildFile; fileRef = AB1B109E1A5AB42425BB1741; };
 		15DCC505D90A0CDF3C23CCAC = {isa = PBXBuildFile; fileRef = AB1B109E1A5AB42425BB1741; };
 		162D56BA7BBB752B74910235 = {isa = PBXBuildFile; fileRef = 9D3D7167889BBC76F5D19CA8; };
+		1B04D9FD7EADF19C2E81617C = {isa = PBXBuildFile; fileRef = 879FCF5AC7BC61ED640BB486; };
+		24D63C031674707438C51348 = {isa = PBXBuildFile; productRef = 7189E20532912DFEB880FA89; };
 		2A2901D920C6BE192D28AD9B = {isa = PBXBuildFile; fileRef = F91A55917A02E32AE8A4E7AD; };
 		2B9898B7F550C823B14E4336 = {isa = PBXBuildFile; productRef = 1C2F7DC447B8012EB258990E; };
 		2FE754700E28C0B5ED69E606 = {isa = PBXBuildFile; fileRef = 3A3F4F6106573C83B7F49350; };
@@ -37,6 +39,7 @@
 		98C7811A465D92FBF1224EF8 = {isa = PBXBuildFile; productRef = 0641B78F510A99FF670F35CD; };
 		99617BEDBF27BE2681BE048A = {isa = PBXBuildFile; fileRef = 7F48AC1A555FD70A2CC8C1CF; };
 		A0281375E41B9A2C23049D8A = {isa = PBXBuildFile; fileRef = BF826CE07FDA0462A2FB8B26; };
+		A70E359D97D8E6B5F0BD7ED2 = {isa = PBXBuildFile; productRef = EC0ED47F22E165D1DD3FF0DE; };
 		A9F9E2548FD5BA415FC81929 = {isa = PBXBuildFile; fileRef = E6CAF66306B5769FDEB437CF; };
 		AA1482AE30A8D3D33040EF11 = {isa = PBXBuildFile; fileRef = 793DDFBD9823FC30111F374C; };
 		C04B5030EB56A8BE3D0B3D28 = {isa = PBXBuildFile; productRef = 347C5AA94E45C7ED3E893930; };
@@ -64,6 +67,7 @@
 		7D89D048108DE1F284813031 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerErrors.swift; path = ../../Sources/STalkRunner/RunnerErrors.swift; sourceTree = SOURCE_ROOT; };
 		7F48AC1A555FD70A2CC8C1CF = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RunnerSelfCheck.swift; path = ../../Sources/STalkRunner/RunnerSelfCheck.swift; sourceTree = SOURCE_ROOT; };
 		87781BAE84C1B0707F71C67A = {isa = PBXFileReference; lastKnownFileType = image.icns; name = "s-talk.icns"; path = "../Resources/s-talk.icns"; sourceTree = SOURCE_ROOT; };
+		879FCF5AC7BC61ED640BB486 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Packages.swift"; path = "../../Sources/STalkApp/SelfTests+Packages.swift"; sourceTree = SOURCE_ROOT; };
 		911100A26ADB83CA7CC693C0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExportApp.swift; path = ../../Sources/STalkApp/ExportApp.swift; sourceTree = SOURCE_ROOT; };
 		9D3D7167889BBC76F5D19CA8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = ../../Sources/STalkApp/main.swift; sourceTree = SOURCE_ROOT; };
 		A130F5D86791CDE7D046953E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelfTests+Debugger.swift"; path = "../../Sources/STalkApp/SelfTests+Debugger.swift"; sourceTree = SOURCE_ROOT; };
@@ -95,6 +99,8 @@
 				F31265A56C0B633C023957A0,
 				692F3049D4091720B529A09C,
 				97EFE5307CF2F23A5B940C9F,
+				24D63C031674707438C51348,
+				A70E359D97D8E6B5F0BD7ED2,
 			); runOnlyForDeploymentPostprocessing = 0; };
 		A8529A2B373B356DCD5DB63D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
 				2B9898B7F550C823B14E4336,
@@ -142,6 +148,7 @@
 				2121112069682A7E1E7B9BEB,
 				B309EB3798A7DC9187F840F3,
 				F91A55917A02E32AE8A4E7AD,
+				879FCF5AC7BC61ED640BB486,
 				793DDFBD9823FC30111F374C,
 				B750A5DB6D9BF8EBC378E477,
 				F47A3FB5BDE3F1F60A604714,
@@ -185,6 +192,8 @@
 				5863009CEF6E2FDDB24DAF2B,
 				F15C35A55AB3AE47A1D56664,
 				8745E26B3E47A439B063F25A,
+				7189E20532912DFEB880FA89,
+				EC0ED47F22E165D1DD3FF0DE,
 			); productName = "s-talk"; productReference = B95168CE8579BD395EAD51F3; productType = "com.apple.product-type.application"; };
 /* End PBXNativeTarget section */
 
@@ -211,7 +220,7 @@
 		5FD2ED7290EDD8451EA05D06 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (
 			); inputPaths = (
 			); name = "Copy the s-talk project, icon and licences"; outputPaths = (
-			); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "set -euo pipefail\n# Copies the s-talk project named in App.xcconfig into the application (same layout as make-app.sh).\nsource \"$SRCROOT/../lib.sh\"\ncase \"$STALK_PROJECT\" in /*) project=\"$STALK_PROJECT\" ;; *) project=\"$SRCROOT/$STALK_PROJECT\" ;; esac\n[ -d \"$project\" ] || { echo \"error: STALK_PROJECT in App.xcconfig is not a directory: $project\"; exit 1; }\nls \"$project\"/*.st >/dev/null 2>&1 || { echo \"error: no .st files in $project\"; exit 1; }\nresources=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nrm -rf \"$resources/Project\"\nmkdir -p \"$resources/Project\"\nrs=(-a --delete --exclude '.*')\n[ -f \"$project/.gitignore\" ] && rs+=(--exclude-from \"$project/.gitignore\")\nrsync \"${rs[@]}\" \"$project/\" \"$resources/Project/\"\ncase \"$STALK_ICON\" in /*) icon=\"$STALK_ICON\" ;; *) icon=\"$SRCROOT/$STALK_ICON\" ;; esac\npk_icon \"$icon\" \"$resources/AppIcon.icns\"\npk_copy_licenses \"$SRCROOT/..\" \"$resources\"\n"; };
+			); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "set -euo pipefail\n# Copies the s-talk project named in App.xcconfig into the application (same layout as make-app.sh).\nsource \"$SRCROOT/../lib.sh\"\ncase \"$STALK_PROJECT\" in /*) project=\"$STALK_PROJECT\" ;; *) project=\"$SRCROOT/$STALK_PROJECT\" ;; esac\n[ -d \"$project\" ] || { echo \"error: STALK_PROJECT in App.xcconfig is not a directory: $project\"; exit 1; }\nls \"$project\"/*.st >/dev/null 2>&1 || { echo \"error: no .st files in $project\"; exit 1; }\n# Stop when Packages/ does not match stalk.lock, checked by the runner just built (Xcode signs it later, so an\n# ad-hoc signed copy runs the check).\ncheck=\"$(mktemp -d \"${TMPDIR:-/tmp}/stalk-check.XXXXXX\")\"\ncp \"$TARGET_BUILD_DIR/$EXECUTABLE_PATH\" \"$check/STalkRunner\"\ncodesign --force --sign - \"$check/STalkRunner\" >/dev/null 2>&1\npk_check_packages \"$check/STalkRunner\" \"$project\"\nrm -rf \"$check\"\nresources=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nrm -rf \"$resources/Project\"\nmkdir -p \"$resources/Project\"\nrs=(-a --delete --exclude '.*')\n[ -f \"$project/.gitignore\" ] && rs+=(--exclude-from \"$project/.gitignore\")\nrsync \"${rs[@]}\" \"$project/\" \"$resources/Project/\"\n# Packages/ always goes in (even when .gitignore lists it).\npk_copy_packages \"$project\" \"$resources/Project\"\ncase \"$STALK_ICON\" in /*) icon=\"$STALK_ICON\" ;; *) icon=\"$SRCROOT/$STALK_ICON\" ;; esac\npk_icon \"$icon\" \"$resources/AppIcon.icns\"\npk_copy_licenses \"$SRCROOT/..\" \"$resources\"\n"; };
 		B19F6B73308CDB1C49C45E83 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (
 			); inputPaths = (
 			); name = "Embed the runner and the packaging scripts"; outputPaths = (
@@ -238,6 +247,7 @@
 				5AA4D140A62413A33B8B98BC,
 				F40DF52019C2DDAA96E6AF8C,
 				2A2901D920C6BE192D28AD9B,
+				1B04D9FD7EADF19C2E81617C,
 				AA1482AE30A8D3D33040EF11,
 				08573E422B3B5E0CD4E0DEE2,
 				50249AD64984E60047B46E1E,
@@ -289,7 +299,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.4.0;
+				MARKETING_VERSION = 0.5.0;
 				OTHER_LDFLAGS = (
 					"-Wl,-stack_size,0x20000000",
 				);
@@ -352,7 +362,7 @@
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.4.0;
+				MARKETING_VERSION = 0.5.0;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"-Wl,-stack_size,0x20000000",
@@ -395,8 +405,10 @@
 		347C5AA94E45C7ED3E893930 = {isa = XCSwiftPackageProductDependency; productName = STalkUI; };
 		3F3F01E99735C19F3B0CE968 = {isa = XCSwiftPackageProductDependency; productName = STalkUI; };
 		5863009CEF6E2FDDB24DAF2B = {isa = XCSwiftPackageProductDependency; productName = STalkUI; };
+		7189E20532912DFEB880FA89 = {isa = XCSwiftPackageProductDependency; productName = STalkPackages; };
 		8745E26B3E47A439B063F25A = {isa = XCSwiftPackageProductDependency; productName = STalkSwiftUIX; };
 		C66386830DDBA693054BC3EF = {isa = XCSwiftPackageProductDependency; productName = STalkKit; };
+		EC0ED47F22E165D1DD3FF0DE = {isa = XCSwiftPackageProductDependency; productName = STalkPackagesUI; };
 		F15C35A55AB3AE47A1D56664 = {isa = XCSwiftPackageProductDependency; productName = STalkBuilder; };
 /* End XCSwiftPackageProductDependency section */
 	};

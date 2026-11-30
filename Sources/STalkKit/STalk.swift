@@ -29,7 +29,7 @@ public final class STalk {
         STSDKCompletions.install()
         let center = transcript
         interpreter.transcriptOutput = { text in MainActor.assumeIsolated { center.post(text, style: .transcript) } }
-        interpreter.errorHandler = { e in MainActor.assumeIsolated { center.post(e.report + "\n", style: .error) } }
+        interpreter.errorHandler = { e in MainActor.assumeIsolated { center.postError(e) } }
         interpreter.warningHandler = { w in MainActor.assumeIsolated { center.post("warning: " + w + "\n", style: .warning) } }
         InterruptMonitor.install(interpreter)
         interpreter.debugOnError = STalk.debugOnErrorDefault
@@ -44,6 +44,8 @@ public final class STalk {
     public var documentOpeners: [String: (String) -> Void] = [:]
     /// File ▸ New UI… (installed by STalkBuilder; the menu item is disabled without it).
     public var newUIHandler: (() -> Void)?
+    /// Shows the Packages window of a project, selecting a package (installed by STalkPackagesUI; nil without it).
+    public var packagesWindowOpener: ((ProjectWindowController, String?) -> Void)?
 
     // MARK: projects
 
@@ -74,6 +76,14 @@ public final class STalk {
             ?? openProject((full as NSString).deletingLastPathComponent, load: false)
         wc.showWindow(nil)
         wc.open(file: full, select: range)
+        return wc
+    }
+
+    /// Opens the editor on a file at a 1-based line and column (links in error panes).
+    @discardableResult
+    public func openLocation(file: String, line: Int, column: Int) -> ProjectWindowController {
+        let wc = openFile(file)
+        wc.select(line: line, column: column)
         return wc
     }
 

@@ -5,7 +5,7 @@
 #
 # Environment:
 #   STALK_BUNDLE_ID   bundle identifier (default com.mamipress.s-talk.ide)
-#   STALK_VERSION     CFBundleShortVersionString (default 0.4);  STALK_BUILD  CFBundleVersion (default 1)
+#   STALK_VERSION     CFBundleShortVersionString (default 0.5.0);  STALK_BUILD  CFBundleVersion (default 1)
 #   SIGN_IDENTITY     same as --sign. "-" (default) signs ad-hoc; a "Developer ID Application: …" identity
 #                     signs with the hardened runtime, a timestamp and Packaging/entitlements-ide.plist
 #   HARDENED=1        hardened runtime also for the ad-hoc signature (for testing)
@@ -36,7 +36,7 @@ while [ $# -gt 0 ]; do
     shift
 done
 bundle_id="${STALK_BUNDLE_ID:-com.mamipress.s-talk.ide}"
-version="${STALK_VERSION:-0.4}"
+version="${STALK_VERSION:-0.5.0}"
 build_number="${STALK_BUILD:-1}"
 
 if [ $build = 1 ]; then pk_build STalkApp STalkRunner; else PK_BIN_DIR="$(cd "$PK_REPO" && swift build -c release --show-bin-path)"; fi

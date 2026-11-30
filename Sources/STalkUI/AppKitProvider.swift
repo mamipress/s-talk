@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 
 /// The built-in components (AppKit controls). Kind names are platform-neutral.
 public struct AppKitProvider: STUIProvider {

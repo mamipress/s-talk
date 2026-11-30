@@ -25,6 +25,7 @@ enum SelfTests {
         ] + stage3 + stage4 + packaging
             + builder2 + editor + debugger + debuggerAudit   // SelfTests+DebuggerAudit.swift (independent audit)
             + inspectorLive   // SelfTests+InspectorLive.swift (editing and live update)
+            + packagesUI      // SelfTests+Packages.swift (stage 7: the Packages window and the outline)
     }
 
     /// Project opened from the command line (`STalkApp <dir>`), if any.

@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 import STalkUI
 
 /// Target object that runs a closure (keeps editor wiring local).

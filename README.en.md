@@ -30,12 +30,17 @@ swift run STalkApp Examples/14_CounterUI   # open a project (main.st shows the U
 swift run stalk                         # the command-line REPL
 swift run stalk -e '3 + 4'              # evaluate an expression
 swift run stalk Tests/golden/15-classes.st   # run a file (use STalkApp for examples that need AppKit)
+swift run stalk pkg add https://github.com/mamipress/stalk-datekit   # bring a package into Packages/ (also install / update / remove / list / check)
 swift run stalk-test                    # unit and golden tests
 swift run STalkApp --selftest all       # GUI self-tests (windows open, PNGs go to .bridge/shots/, then it quits)
 Packaging/make-ide-app.sh               # build the IDE as a double-clickable app (dist/s-talk.app)
 Packaging/make-app.sh Examples/20_Memo --name Memo   # turn an s-talk project into a standalone app (dist/Memo.app)
 open Packaging/Xcode/STalk.xcodeproj    # the same with Xcode (settings are in Packaging/Xcode/App.xcconfig)
 ```
+
+Packages (classes and extensions written by others) are listed in `stalk.json` as a Git URL with a version range, a ZIP
+archive or a folder, and `stalk pkg` (or File ▸ Packages… in the IDE) brings them into the project's `Packages/` folder. Top-level statements of packages are not
+run (`docs/LANGUAGE.en.md` section 6; example: `Examples/27_Packages`).
 
 The apps are ad-hoc signed, so they run on the Mac that built them. Giving them to other people needs Developer ID
 signing and notarization. The scripts have the steps for that, but they have not been run and checked yet.

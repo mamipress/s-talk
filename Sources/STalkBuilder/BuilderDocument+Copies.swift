@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 import STalkUI
 
 /// Duplicate, paste and tabs.

@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 
 /// Kinds of text shown in output panes.
 public enum OutputStyle {
@@ -23,5 +24,13 @@ public final class TranscriptCenter {
         if history.count > 2000 { history.removeFirst(history.count - 2000) }
         sinks.removeAll { $0.view == nil }
         for s in sinks { s.view?.append(text, style: style) }
+    }
+
+    /// Posts an error report (panes make the places of a name collision clickable).
+    public func postError(_ e: STError) {
+        history.append((e.report + "\n", .error))
+        if history.count > 2000 { history.removeFirst(history.count - 2000) }
+        sinks.removeAll { $0.view == nil }
+        for s in sinks { s.view?.appendError(e) }
     }
 }

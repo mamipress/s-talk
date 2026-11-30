@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 import STalkUI
 
 /// The edited `.stui` document: the single source of truth of the builder. Every mutation goes through `perform`,

@@ -1,0 +1,10 @@
+{
+  "packages": {
+    "Greeting": {
+      "path": "vendor/Greeting",
+      "sha256": "fca8b05a9e405718d50231960d619f1b0bf6aed6619b1fd20c89a0b9d5377f36",
+      "version": "1.0.0"
+    }
+  },
+  "version": 1
+}

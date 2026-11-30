@@ -49,6 +49,7 @@ extension STInterpreter {
         defer { currentFile = savedFile; currentDirectory = savedDir; loadStamp = savedStamp }
         STInterpreter.stampCounter += 1
         loadStamp = STInterpreter.stampCounter
+        if let p = unit.source.path, let pkg = packageOwning(file: p) { try checkPackageReplacements(unit, package: pkg) }
         var last: AnyObject? = nil
         for s in unit.statements where !definitionsOnly || unit.isDefinition(s) { last = try run(s) }
         if let p = unit.source.path { removeStaleExtensions(file: p) }
@@ -58,26 +59,31 @@ extension STInterpreter {
     /// `sys fileIn:` / `stalk file.st`: class definitions and statements, in order. Answers the last value.
     @discardableResult
     public func fileIn(_ path: String) throws -> AnyObject? {
-        try runFile(try compileFile(path))
+        let unit = try compileFile(path)
+        guard let p = unit.source.path, !loadGroups.isEmpty, let g = loadGroup(containing: resolvedPath(p)) else { return try runFile(unit) }
+        return try runGroupMember(unit, file: resolvedPath(p), in: g, definitionsOnly: false)
     }
 
-    /// All `*.st` files below a directory (recursive, sorted by relative path), with a top-level `main.st` last.
-    public static func sourceFiles(in dir: String) -> [String] {
-        let fm = FileManager.default
-        var out: [String] = []
-        if let e = fm.enumerator(atPath: dir) {
-            while let rel = e.nextObject() as? String {
-                if rel.hasSuffix(".st"), !(rel as NSString).lastPathComponent.hasPrefix(".") { out.append(rel) }
-            }
+    /// Runs a file of a load group after the run-time collision check, then records what it defines.
+    func runGroupMember(_ unit: CompiledUnit, file: String, in g: STLoadGroup, definitionsOnly: Bool) throws -> AnyObject? {
+        try checkGroupReload(unit, file: file, in: g)
+        do {
+            let v = try runFile(unit, definitionsOnly: definitionsOnly)
+            recordGroupLoad(unit, file: file, in: g, succeeded: true)
+            return v
+        } catch {
+            recordGroupLoad(unit, file: file, in: g, succeeded: false)
+            throw error
         }
-        out.sort()
-        if let i = out.firstIndex(of: "main.st") { out.append(out.remove(at: i)) }
-        return out.map { (dir as NSString).appendingPathComponent($0) }
     }
+
+    /// The `.st` files of a project folder: the application's (top-level `main.st` last), then those of the packages
+    /// in `Packages/` (see `STProjectLayout`).
+    public static func sourceFiles(in dir: String) -> [String] { STProjectLayout.allFiles(root: dir) }
 
     /// Orders compiled files so that a file is loaded after the files defining the classes it needs.
-    /// `main.st` stays last. Throws a clear error naming the missing classes when no order exists.
-    func loadOrder(_ units: [CompiledUnit]) throws -> [CompiledUnit] {
+    /// `main.st` stays last (`mainLast`). Throws a clear error naming the missing classes when no order exists.
+    func loadOrder(_ units: [CompiledUnit], mainLast: Bool = true) throws -> [CompiledUnit] {
         var pending = units
         var known = Set<String>()
         var order: [CompiledUnit] = []
@@ -87,7 +93,7 @@ extension STInterpreter {
             var i = 0
             while i < pending.count {
                 let u = pending[i]
-                let isMain = (u.source.path as NSString?)?.lastPathComponent == "main.st" && pending.count > 1
+                let isMain = mainLast && (u.source.path as NSString?)?.lastPathComponent == "main.st" && pending.count > 1
                 if !isMain && u.requiredClasses().allSatisfy({ available($0.name) }) {
                     for d in u.definitions { if case .subclass = d.kind { known.insert(d.name) } }
                     order.append(u); pending.remove(at: i); progressed = true
@@ -102,13 +108,29 @@ extension STInterpreter {
         return order
     }
 
-    /// `sys fileInDirectory:` / `stalk <dir>`: loads every `.st` file (see `sourceFiles(in:)` and `loadOrder`).
+    /// `sys fileInDirectory:` / `stalk <dir>`: loads the packages in `Packages/` (definitions only, dependency order),
+    /// then every other `.st` file (see `STProjectLayout` and `loadOrder`). A package problem (missing dependency,
+    /// cycle, unreadable `stalk.json`) stops the load before anything runs. Files that define the same name as another
+    /// file of the folder are not run; the others are, then one error listing every collision is thrown.
     @discardableResult
     public func fileInDirectory(_ dir: String) throws -> AnyObject? {
         let full = absolutePath(dir)
-        let units = try STInterpreter.sourceFiles(in: full).map { try compileFile($0) }
+        let plan = ProjectLoadPlan(root: full)
+        if !plan.problems.isEmpty { throw makeError(STRuntimeError.self, plan.problems.map { $0.message }.joined(separator: "\n")) }
+        plan.warnings.forEach(warningHandler)
+        let units = try plan.allFiles.map { try compileFile($0) }
+        let group = beginLoadGroup(root: full)
+        let (runnable, collisions) = checkGroupLoad(units, in: group)
+        // An error in a file that did run is reported after the collisions (they are the likely cause).
+        func fail(_ e: STError) throws -> Never { throw collisions.isEmpty ? e : combinedCollisionError(collisions, then: e) }
+        let appUnits = try runPackages(plan, units: runnable) { try fail($0) }
+        let order: [CompiledUnit]
+        do { order = try loadOrder(appUnits) } catch let e as STError { try fail(e) }
         var last: AnyObject? = nil
-        for u in try loadOrder(units) { last = try runFile(u) }
+        for u in order {
+            do { last = try runFile(u) } catch let e as STError { try fail(e) }
+        }
+        if !collisions.isEmpty { throw combinedCollisionError(collisions, then: nil) }
         return last
     }
 }

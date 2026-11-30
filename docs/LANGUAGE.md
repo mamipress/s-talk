@@ -27,7 +27,7 @@ Transcript show: 'a'; cr; show: 'b'.    "カスケード"
 - **nil へのメッセージはエラー** (`isNil` `notNil` `ifNil:` `printString` `==` `=` `class` など少数を除く)。`nil class` は `UndefinedObject`。
 - 例外は巻き戻し型のみ: `on:do:` `ensure:` `ifCurtailed:` `signal` `signal:` `return:` `retry` `pass`。`resume:` は無い。
   ハンドラより先に `ensure:` ブロックが走る。例外セット `ZeroDivide, KeyNotFound`。
-- 階層: `Exception` ─ `Error` ─ (`ZeroDivide` `MessageNotUnderstood` `SyntaxError` `ObjCException` `CocoaError` `TypeMismatch`
+- 階層: `Exception` ─ `Error` ─ (`ZeroDivide` `MessageNotUnderstood` `SyntaxError` (─ `NameCollision`) `ObjCException` `CocoaError` `TypeMismatch`
   `IndexOutOfBounds` `KeyNotFound` `BlockCannotReturn`)、`Exception` ─ `Interrupted` (⌘.、`on: Error do:` では捕まらない)。
   `Error subclass: MyError [ ]` で独自の例外を作れる。
 - デバッガ (8 章) は、捕まえる `on:do:` が無いエラーで**巻き戻す前に**止まる。止まったフレームから「やり直す」(restart) と
@@ -184,10 +184,132 @@ NSString class extend [ hello [ ^ 'hello' ] ]
 
 - `sys fileIn: 'Counter.st'` / `stalk Counter.st`: 定義と文を上から順に評価。
 - `sys fileInDirectory: 'MyApp'` / `stalk MyApp` / STalkApp の File ▸ Open Project… / `STalkApp MyApp`:
-  `*.st` を再帰的に、スーパークラスが先になる順に読み込み、`main.st` を最後に実行。
+  `Packages/` のパッケージを先に読み (下の「パッケージ」)、次に `*.st` を再帰的に、スーパークラスが先になる順に読み込み、`main.st` を最後に実行。
 - プロジェクトはファイルを監視し、変更されたファイルを再読み込みする。**再読み込みではクラス定義と extend だけを適用し、
   トップレベルの文は再実行しない**。失敗したら以前の定義のまま。
-- IDE のプロジェクトウィンドウ: アウトライン (ファイル / クラス / メソッド)、Accept (⌘S: 保存して適用)、エラー欄、New Class…。
+- **名前の衝突**: 同じプロジェクト (`sys fileInDirectory:` なら同じフォルダ) の 2 つのファイルが、同じ名前のクラスを定義したり、
+  同じクラスの同じ側に同じメソッドを定義したり (`extend` どうし、`extend` とクラスの本体) するとエラー (`NameCollision`)。
+  - 読み込み時: 衝突したファイルは両方とも読まない (関係のないファイルは読む)。エラーは両方の場所を示す:
+    `Helper is defined in both LibA/A.st:1 and LibB/B.st:1`、`NSString>>shout is defined in both …`、`NSString class>>hello …`。
+    `stalk MyApp` は 0 以外で終わる。
+  - 再読み込み・Accept・プロジェクトの中のファイルへの `sys fileIn:`: 何も適用せず、以前の定義のまま。
+  - クラスを別のファイルへ移すときは、先に元のファイルから外して保存し、次に移し先を保存する (逆の順ではエラーになる)。
+  - 同じファイルの中の重なり、ワークスペースでの再定義、別のプロジェクトやプロジェクトの外のファイルからの再定義は、
+    今までどおり後のものが勝つ。
+- IDE のプロジェクトウィンドウ: アウトライン (ファイル / クラス / メソッド。パッケージは下の「Packages」の節に、パッケージ → ファイル →
+  クラス → メソッド)、Accept (⌘S: 保存して適用)、エラー欄、New Class…。名前の衝突のエラーは、2 つの場所 (`A.st:1` と `B.st:2`) を
+  クリックで開ける。
+- 自分の `stalk.json` を持つサブフォルダ (手元に置いたパッケージの元など) は、そのプロジェクトのファイルとしては読まない。
+
+### パッケージ
+
+ほかの人が書いたクラスと拡張を、プロジェクトの `Packages/` に取り込んで使う仕組み。中央の登録所は無く、Git の URL + タグ、
+ZIP、手元のフォルダで指す。
+
+```
+MyApp/
+    stalk.json        依存の宣言 (手で書くか stalk pkg add が書く)
+    stalk.lock        取得した結果 (stalk pkg が書く。Git に入れる)
+    main.st
+    Packages/         取得したパッケージ (Git に入れるのを勧める)
+        DateKit/
+            stalk.json
+            DateKit.st
+```
+
+**`stalk.json`** (アプリにもパッケージにも同じ形式。キーをソートした JSON。s-talk が書いたものは読んで書き直してもバイト単位で同じ):
+
+```json
+{
+  "dependencies": {
+    "DateKit": { "git": "https://github.com/someone/stalk-datekit", "version": "^1.2.0" },
+    "Pinned": { "git": "https://github.com/someone/pinned", "rev": "main" },
+    "Zipped": { "zip": "https://example.com/zipped-1.0.zip" },
+    "Local": { "path": "../shared/Local" }
+  },
+  "description": "…", "license": "MIT", "name": "Contacts", "prefix": ["CT"], "stalk": ">=0.5", "version": "1.0.0"
+}
+```
+
+| キー | 意味 |
+|---|---|
+| `name` | パッケージの名前 (`Packages/` の下のフォルダ名)。英数字で始まり、英数字と `-` `_`。依存として書いた名前と一致すること |
+| `version` | 版 `major.minor.patch`。Git のタグ `v1.2.0` か `1.2.0` が対応する |
+| `dependencies` | 名前 → 取得元。`git` + `version` (範囲)、`git` + `rev` (コミット・タグ・ブランチで固定)、`zip` (URL か手元のファイル)、`path` (手元のフォルダ) のどれか |
+| `stalk` | 必要な s-talk の版の範囲 (今の版は `0.5.0`) |
+| `description` `license` `prefix` | 説明、ライセンス、クラス名の接頭辞 (今は記録するだけ) |
+
+- 版の範囲: `^1.2.0` (1.2.0 以上 2.0.0 未満。`^0.3.1` は 0.3.x、`^0.0.3` は 0.0.3 だけ)、`~1.2.0` (1.2.x)、`>=1.0`、`1.2.3` (その版だけ)。
+- パッケージの版は名前ごとに 1 つ (クラスは本物の ObjC クラスなので、1 つのプロセスに同じ名前は 1 つ)。要求が両立しなければ
+  取得の時点でエラーになり、誰がどの範囲を要求しているかを示す。後戻りして別の組み合わせを探すことはしない。
+- 相対パスの `path` と手元の `zip` は、アプリの `stalk.json` では プロジェクトのフォルダから、`path` で取り込んだパッケージの中では
+  そのパッケージの元のフォルダから数える。Git や ZIP から来たパッケージは、相対パスの依存を持てない。
+
+**コマンド** (プロジェクトのフォルダで実行するか、`--project DIR`):
+
+| コマンド | すること |
+|---|---|
+| `stalk pkg add <Git の URL / ZIP の URL かファイル / フォルダ> [--version 範囲 \| --rev REV] [--name 名前]` | `stalk.json` に足して取得する。Git で範囲を省くと、最新のタグ `^x.y.z` |
+| `stalk pkg install` | `stalk.json` と `stalk.lock` に合わせて `Packages/` を作る (lock の版を使う。欠けているものだけ取得) |
+| `stalk pkg update [名前…]` | 範囲の中の最新の版に上げて lock を書き換える (名前を省くと全部) |
+| `stalk pkg remove 名前` | 外す。ほかのパッケージが依存していればエラー |
+| `stalk pkg list` | 入っているものと状態 (`ok`、`modified locally`、`missing`、`not in stalk.lock`、`not required`、`not installed`) |
+| `stalk pkg check` | 取得せずに、`stalk.lock` と `Packages/` の一致、名前の衝突、ObjC のメソッドを置き換えるパッケージを調べる。問題があれば 0 以外で終わる |
+
+- `--dry-run` は計画 (追加・更新・削除、増えるクラス、Cocoa などの既存のクラスへの拡張、衝突、置き換え) を出すだけで何も変えない。
+- 書き込む前に、変更後のプロジェクト全体で名前の衝突と、パッケージが ObjC のクラスに元からあるメソッドを置き換えないか (下の規則 7。
+  読み込みと同じ判定) を調べる。どちらかがあれば、それぞれの見出し (`Name collisions (nothing was changed):`、
+  `Packages may not replace methods of Objective-C classes (nothing was changed):`) の下に並べ、`Packages/`、`stalk.json`、`stalk.lock` を一切変えずに
+  終わる (0 以外)。書き込みは、隣の一時フォルダに全部を作ってから入れ替える。
+- 手で変更したパッケージ (`stalk.lock` の sha256 と中身が違う) と、lock に無いフォルダは、置き換える前に止まる。`--force` で置き換える。
+- Git の取得には `git` コマンドが要る (無ければコマンドラインツールを案内する)。`zip` と `path` は `git` 無しで動く。
+  取得したものは `~/Library/Caches/s-talk/packages/` (環境変数 `STALK_PACKAGE_CACHE` で変更可) に置く。
+- パッケージに入れられるのは `.st`、`.stui`、資源のファイルだけ。Swift のファイルとシンボリックリンクを含むパッケージは取り込めない。
+  ドットで始まるファイルと、パッケージの直下の `Packages/` はコピーしない。ZIP は、展開先の外を指す項目 (`..`、絶対パス) や
+  シンボリックリンクを含むものを拒む。中身が 1 つのフォルダだけの ZIP (GitHub の形) は、その中をパッケージとする。
+- **取得のときも、読み込みのときも、パッケージのコードは自動では何も実行されない** (インストール時のスクリプトという仕組みは無い)。
+  ただし読み込んだパッケージのクラスと拡張は、アプリと同じ権限で動く。
+
+**読み込みの規則** (`stalk MyApp`、`sys fileInDirectory:`、IDE で開く、配布用アプリ。`stalk pkg` が無くても同じ):
+
+1. `Packages/` の下の各フォルダが 1 つのパッケージ (`stalk.json` が無ければ依存の無いパッケージ)。
+   `Packages/` の直下に置いたファイルはどのパッケージにも属さず、読まない。
+2. パッケージを、`stalk.json` の `dependencies` の名前に従い、依存される側から読む。パッケージの中のファイルの順は通常と同じ
+   (スーパークラスが先)。パッケージの中の `main.st` は特別扱いしない。
+3. **パッケージのファイルは定義 (クラス定義と `extend`) だけを適用し、トップレベルの文は実行しない。** 文があると
+   Transcript に `Base.st in package DateKit: 1 top-level statement not run` と出る。初期化が要るパッケージは、
+   利用者が呼ぶクラスメソッド (`DKCalendar setUp` など) を用意する。
+4. その後で、アプリのファイルを今までどおり読む (`main.st` が最後)。
+5. `stalk.lock` (無ければアプリの `stalk.json` の `dependencies`) に書いてあるパッケージのフォルダが `Packages/` に無い
+   (`package Greeting is not installed (it is listed in stalk.lock); run \`stalk pkg install\``。無いものをまとめて 1 つ。それに依存するパッケージも
+   読まず、同じ文に `so X is not loaded either` と添える)、パッケージの依存が `Packages/` に無い
+   (`… depends on X, which is not in Packages/; run \`stalk pkg install\``)、依存が循環している、`Packages/` の下の `stalk.json` が読めない、のいずれもエラー。`sys fileInDirectory:` と `stalk MyApp` は何も実行せずに止まる。IDE ではエラー欄に出て、
+   関係のないパッケージとアプリは読む。
+6. 名前の衝突の検査は、パッケージとアプリのすべてのファイルをまとめて行う。
+7. パッケージの拡張が、ObjC のクラスに元からあるメソッドを置き換えるのは **エラー** (アプリでは警告)。そのファイルは何も適用されない。
+   クラス側 (`NSString class extend [ string [ … ] ]`) も同じ。s-talk で定義したクラス (ほかのパッケージやアプリのもの) への拡張は対象外。
+   `stalk pkg` と IDE の確認のシートは、取り込む前に同じ判定で見つけて止まる。
+
+- パッケージが自分のフォルダ (`.stui` や資源) を知るには、クラス変数に `sys currentFile stringByDeletingLastPathComponent` を
+  入れておく書き方 (クラス定義の一部なので、パッケージでも実行される) か、`sys packageDirectory: 'DateKit'` を使う。
+- 配布用アプリ (`Packaging/make-app.sh`、Xcode の App、File ▸ Export as Application…) は、`.gitignore` に書いてあっても
+  `Packages/` を同梱する。`stalk.lock` があって `Packages/` と合わない (欠けている、変更されている) ときはアプリを作らずに止まる。
+
+**IDE の Packages ウィンドウ** (File ▸ Packages…。前面のプロジェクトが対象。アウトラインの Packages の節をダブルクリックしても開く):
+
+- 表は Name / Version / Source / Status。状態は `ok`、`update available (x.y.z)`、`modified locally` (`stalk.lock` の sha256 と中身が違う)、
+  `missing`、`not in stalk.lock`、`not required`、`collision`。下に選んだパッケージの説明、ライセンス、取得元、クラス、拡張 (クラスごとの
+  メソッドの数)、依存 (Depends on / Required by)。
+- ボタンは Add… / Remove / Check for Updates / Update / Update All / Install (`stalk pkg` の add / remove / update / install と同じ)。
+  Install は `stalk.json`・`stalk.lock`・`Packages/` が合わないときだけ押せる。Check for Updates は Git の版の一覧を取る (ネットワークを使う。
+  開いただけでは調べない)。
+- 取得の間は進み具合と Cancel を出す。書き込む前に必ず確認のシート (Confirm Package Changes) で、増減するパッケージと版、新しいクラス、
+  既存のクラス (Cocoa) への拡張、名前の衝突 (両方の場所。クリックで開く)、Cocoa のクラスのメソッドの置き換え (その場所。クリックで開く) を見せる。
+  衝突か置き換えがあれば Apply を押せない。
+- 適用した後、追加・更新したパッケージはその場で読み込む (定義だけ。プロジェクトの再読み込みと同じ衝突の検査)。外したパッケージと、
+  更新で無くなったクラスやメソッドは、s-talk を終了するまで動いている世界に残る (クラスは外せない)。プロジェクトウィンドウにその旨が出る。
+- パッケージのファイルを開くと、エディタの上に `Greeting 1.0.0 — a package file. Changes are lost when the package is updated.` の帯が出る。
+  Accept の前に確認があり (Change Anyway / Cancel)、変更するとそのパッケージは `modified locally` になる。
 
 ## 7. `sys` と組み込みオブジェクト
 
@@ -210,7 +332,8 @@ NSString class extend [ hello [ ^ 'hello' ] ]
 | `sys objcSend: #sel to: obj withArguments: {…}` | ObjC ランタイム経由で送る (Smalltalk の表を通らない) |
 | `sys methodTypes: #sel for: obj` | 型エンコーディング |
 | `sys millisecondsToRun: [...]` / `sys runLoopFor: secs` | 計測 / ランループを回す |
-| `sys physFootprint` / `sys currentFile` / `sys version` | メモリ / 読み込み中のファイル / 版 |
+| `sys physFootprint` / `sys currentFile` / `sys version` | メモリ / 読み込み中のファイル / 版 (`s-talk 0.5.0`。`stalk.json` の `stalk` と比べる版も 0.5.0) |
+| `sys packageDirectory: 'DateKit'` | 読み込んだプロジェクトの `Packages/DateKit` のパス。無ければエラー |
 | `sys isBundledApp` | `Packaging/make-app.sh` で作ったアプリの中なら true (IDE と CLI では false) |
 | `sys resourcePath` | プロジェクトのフォルダ。配布アプリではバンドル内の `Contents/Resources/Project` (読み取り専用として扱う)。それ以外では読み込み中のファイルのフォルダ、無ければ作業ディレクトリ |
 | `sys applicationSupportDirectory` | `~/Library/Application Support/<バンドル ID>/` を (無ければ作って) 返す。バンドル ID が無いとき (`swift run` で起動した IDE、CLI) はプロセス名。アプリが裏で持つデータの置き場所 |

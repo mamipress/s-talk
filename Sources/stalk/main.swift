@@ -7,8 +7,11 @@ func writeErr(_ s: String) { FileHandle.standardError.write(s.data(using: .utf8)
 let usage = """
 usage: stalk -e <expression>     evaluate an expression and print its value
        stalk <file.st>           run a file (class definitions and statements) and print the value of its last statement
-       stalk <directory>         load every .st file below it (superclasses first, main.st last)
+       stalk <directory>         load a project folder: the packages in Packages/ (definitions only), then every
+                                 other .st file below it (superclasses first, main.st last)
        stalk                     interactive REPL (reads stdin)
+       stalk pkg <command>       manage the packages of a project (add, install, update, remove, list, check;
+                                 `stalk pkg --help`)
 options: --no-fast-path          use the general libffi path for every ObjC send
          --repl-input <file>     run the REPL reading lines from <file> instead of stdin (testing aid)
 
@@ -68,7 +71,7 @@ func repl() -> Int32 {
     var buffer = ""
     var lines = replInput?.makeIterator()
     func nextLine() -> String? { lines != nil ? lines!.next() : readLine(strippingNewline: false) }
-    if tty { writeOut("s-talk (Stage 3). End with Ctrl-D.\nst> ") }
+    if tty { writeOut("\(STalkVersion.banner). End with Ctrl-D.\nst> ") }
     while let line = nextLine() {
         buffer += line
         do {
@@ -99,6 +102,8 @@ func repl() -> Int32 {
     }
     return 0
 }
+
+if args.first == "pkg" { exit(runPackageCommand(Array(args.dropFirst()), interpreter: interp)) }
 
 var code: Int32 = 0
 if args.first == "-h" || args.first == "--help" {

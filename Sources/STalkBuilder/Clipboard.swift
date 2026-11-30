@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 import STalkUI
 
 /// Copy, cut, paste and duplicate. Copied nodes travel as JSON on the general pasteboard (also as plain text),

@@ -1,4 +1,5 @@
 import Foundation
+import STalkCore
 
 /// One edge pin: a distance to the parent's edge, or (with `to`) to the facing edge of a sibling.
 public struct STUIPin: Equatable {

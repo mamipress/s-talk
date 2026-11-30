@@ -329,6 +329,16 @@ public final class ClassBrowserWindowController: NSWindowController, NSTableView
 
     public var detailText: String { detail.string }
 
+    /// " (package Greeting)" / " (project Memo)" for a file of an open project, else "".
+    private func origin(_ file: String) -> String {
+        let full = (file as NSString).resolvingSymlinksInPath
+        for pw in stalk.projectWindows where full.hasPrefix(pw.project.root + "/") {
+            if let p = STProjectLayout.packageName(ofFile: full, root: pw.project.root) { return " (package \(p))" }
+            return " (project \((pw.project.root as NSString).lastPathComponent))"
+        }
+        return ""
+    }
+
     private func renderDetail() {
         let out = NSMutableAttributedString()
         let mono = NSFont.monospacedSystemFont(ofSize: 12, weight: .regular)
@@ -347,7 +357,7 @@ public final class ClassBrowserWindowController: NSWindowController, NSTableView
         let stMethod = selectedSmalltalkMethod
         openButton.isEnabled = stMethod?.file != nil || (stMethod == nil && stInfo?.sourcePath != nil)
         if let sm = stMethod {
-            add("Smalltalk method" + (sm.file.map { " — \(($0 as NSString).lastPathComponent):\(sm.line)" } ?? " (defined in a workspace)") + "\n", head, .systemBrown)
+            add("Smalltalk method" + (sm.file.map { " — \(($0 as NSString).lastPathComponent):\(sm.line)" + origin($0) } ?? " (defined in a workspace)") + "\n", head, .systemBrown)
             add(sm.sourceText + "\n\n")
         }
         if let m = selectedMethod {
@@ -358,7 +368,7 @@ public final class ClassBrowserWindowController: NSWindowController, NSTableView
         add("@interface " + chain[0] + (chain.count > 1 ? " : " + chain[1] : "") + "\n", monoBold)
         if let info = stInfo {
             if info.isSmalltalkDefined {
-                add("defined in Smalltalk" + (info.sourcePath.map { " — " + $0 } ?? " (workspace)") + "\n", mono, .systemBrown)
+                add("defined in Smalltalk" + (info.sourcePath.map { " — " + $0 + origin($0) } ?? " (workspace)") + "\n", mono, .systemBrown)
                 if let c = info.comment { add("\"" + c + "\"\n", mono, .secondaryLabelColor) }
                 add("instance variables: " + (info.allSlotNames.isEmpty ? "(none)" : info.allSlotNames.joined(separator: " ")) + "\n", mono)
                 if !info.classVariableNames.isEmpty { add("class variables: " + info.classVariableNames.joined(separator: " ") + "\n", mono) }

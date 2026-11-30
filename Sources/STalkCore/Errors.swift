@@ -55,12 +55,21 @@ public struct STTerminated: Error, CustomStringConvertible {
     public override var defaultMessageText: String? { "division by zero" }
 }
 @objc(MessageNotUnderstood) public final class STMessageNotUnderstood: STRuntimeError {}
-@objc(SyntaxError) public final class STSyntaxError: STRuntimeError {
+@objc(SyntaxError) public class STSyntaxError: STRuntimeError {
     public var line = 0, column = 0
     /// Path (or name) of the file, when the source came from a file.
     public var file: String?
     /// True when the input ended prematurely (REPL keeps reading).
     public var incomplete = false
+}
+/// Two files of one load group define the same class or method (STAGE7-PACKAGES-DESIGN 8).
+/// `file`/`line`/`column` locate the second (later or newly loaded) definition, `first*` the other one.
+@objc(NameCollision) public final class STNameCollision: STSyntaxError {
+    public var firstFile = "", firstLine = 0, firstColumn = 0
+    /// The colliding name: `Helper`, `NSString>>shout`, `NSString class>>hello`.
+    public var name = ""
+    /// Further collisions reported by the same error (`fileInDirectory:`, a reload with several clashes).
+    public var others: [STNameCollision] = []
 }
 @objc(ObjCException) public final class STObjCException: STRuntimeError {}
 @objc(CocoaError) public final class STCocoaError: STRuntimeError {}

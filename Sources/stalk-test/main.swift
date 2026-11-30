@@ -548,6 +548,28 @@ runnerCheck("stage3 STProject: reload changes behaviour; a broken reload keeps t
     return (problems.isEmpty, problems.isEmpty ? "reload applied, top-level statements skipped, broken file kept the old class, removed extension restored the ObjC method" : problems.joined(separator: "; "))
 }
 
+runCollisionChecks()   // CollisionChecks.swift (stage 7: name collisions between the files of a project)
+runPackageModelChecks()   // PackageModelChecks.swift and the two below (stage 7, step 2: packages)
+runPackageFetchChecks()
+runPackageLoadChecks()
+runPackageUIChecks()   // PackageUIChecks.swift (stage 7, step 3)
+
+runnerCheck("example 11_DateKit: a library folder inside a project loads before main.st; output as printed in the book") {
+    let interp = STInterpreter()
+    var transcript = "", warnings: [String] = []
+    interp.transcriptOutput = { transcript += $0 }
+    interp.warningHandler = { warnings.append($0) }
+    try interp.fileInDirectory((root as NSString).appendingPathComponent("Examples/11_DateKit"))
+    // The last line prints today's date; the others do not depend on the day or the time zone.
+    let lines = transcript.split(separator: "\n").map(String.init)
+    let expected = ["2026-12-25 Friday", "#(2026 12 25 6)", "2027/01/04", "Feb 28, 2026", "358", "true"]
+    var problems: [String] = []
+    if Array(lines.prefix(expected.count)) != expected { problems.append("output \(lines)") }
+    if lines.count != expected.count + 1 || !(lines.last ?? "").hasPrefix("today: ") { problems.append("last line \(lines.last ?? "none")") }
+    if !warnings.isEmpty { problems.append("warnings \(warnings)") }
+    return (problems.isEmpty, problems.isEmpty ? "6 fixed lines and today's line, no warnings" : problems.joined(separator: "; "))
+}
+
 runnerCheck("stage3 reflection: source file, method sources and ranges, slots, protocols, comment") {
     let d = tempDir("reflect")
     let text = "NSObject subclass: RReflect [\n    \"Reflected class.\"\n    | a b |\n    <protocol: NSCopying>\n    first [ ^ a ]\n    second: x [\n        b := x\n    ]\n    copyWithZone: z [ ^ self ]\n]\n"

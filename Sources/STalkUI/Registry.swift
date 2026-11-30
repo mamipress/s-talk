@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 
 /// Editor type of a component property (the inspector builds its editor from it; the loader validates values with it).
 public enum STUIPropertyType {

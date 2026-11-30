@@ -29,12 +29,17 @@ swift run STalkApp Examples/14_CounterUI   # プロジェクトとして開く (
 swift run stalk                         # CLI の REPL
 swift run stalk -e '3 + 4'              # 式を評価
 swift run stalk Tests/golden/15-classes.st   # ファイルを実行 (AppKit を使う例は STalkApp で)
+swift run stalk pkg add https://github.com/mamipress/stalk-datekit   # パッケージを Packages/ に取り込む (install / update / remove / list / check も)
 swift run stalk-test                    # 単体・ゴールデンテスト
 swift run STalkApp --selftest all       # GUI の自己テスト (ウィンドウが開き、.bridge/shots/ に PNG を書いて終了)
 Packaging/make-ide-app.sh               # IDE をダブルクリックで開けるアプリに (dist/s-talk.app)
 Packaging/make-app.sh Examples/20_Memo --name Memo   # s-talk のプロジェクトを単体のアプリに (dist/Memo.app)
 open Packaging/Xcode/STalk.xcodeproj    # 同じことを Xcode で (設定は Packaging/Xcode/App.xcconfig)
 ```
+
+パッケージ (ほかの人が書いたクラスと拡張) は、`stalk.json` に Git の URL + 版の範囲、ZIP、フォルダのどれかで書き、
+`stalk pkg` か IDE の File ▸ Packages… でプロジェクトの `Packages/` に取り込みます。パッケージのトップレベルの文は実行されません (`docs/LANGUAGE.md` 6 章、
+例は `Examples/27_Packages`)。
 
 アプリ化したものは ad-hoc 署名です (手元の Mac で動きます)。他の人に配るには Developer ID での署名と公証が必要で、
 その手順はスクリプトに用意してありますが、まだ実行して確かめていません。

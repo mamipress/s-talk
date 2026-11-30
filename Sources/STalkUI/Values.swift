@@ -1,4 +1,5 @@
 import AppKit
+import STalkCore
 
 /// Colours in `.stui`: `#RRGGBB`, `#RRGGBBAA`, or the name of a semantic NSColor (`labelColor`, `systemBlueColor`, …).
 public enum STUIColor {

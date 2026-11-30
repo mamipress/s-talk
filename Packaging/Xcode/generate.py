@@ -123,12 +123,21 @@ source "$SRCROOT/../lib.sh"
 case "$STALK_PROJECT" in /*) project="$STALK_PROJECT" ;; *) project="$SRCROOT/$STALK_PROJECT" ;; esac
 [ -d "$project" ] || { echo "error: STALK_PROJECT in App.xcconfig is not a directory: $project"; exit 1; }
 ls "$project"/*.st >/dev/null 2>&1 || { echo "error: no .st files in $project"; exit 1; }
+# Stop when Packages/ does not match stalk.lock, checked by the runner just built (Xcode signs it later, so an
+# ad-hoc signed copy runs the check).
+check="$(mktemp -d "${TMPDIR:-/tmp}/stalk-check.XXXXXX")"
+cp "$TARGET_BUILD_DIR/$EXECUTABLE_PATH" "$check/STalkRunner"
+codesign --force --sign - "$check/STalkRunner" >/dev/null 2>&1
+pk_check_packages "$check/STalkRunner" "$project"
+rm -rf "$check"
 resources="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
 rm -rf "$resources/Project"
 mkdir -p "$resources/Project"
 rs=(-a --delete --exclude '.*')
 [ -f "$project/.gitignore" ] && rs+=(--exclude-from "$project/.gitignore")
 rsync "${rs[@]}" "$project/" "$resources/Project/"
+# Packages/ always goes in (even when .gitignore lists it).
+pk_copy_packages "$project" "$resources/Project"
 case "$STALK_ICON" in /*) icon="$STALK_ICON" ;; *) icon="$SRCROOT/$STALK_ICON" ;; esac
 pk_icon "$icon" "$resources/AppIcon.icns"
 pk_copy_licenses "$SRCROOT/.." "$resources"
@@ -142,7 +151,7 @@ COMMON = {
     "SWIFT_VERSION": "5.0", "GENERATE_INFOPLIST_FILE": "NO",
     # Large main-thread stack for deep Smalltalk recursion (see bigStack in Package.swift).
     "OTHER_LDFLAGS": ["-Wl,-stack_size,0x20000000"],
-    "MARKETING_VERSION": "0.4.0", "CURRENT_PROJECT_VERSION": "1",
+    "MARKETING_VERSION": "0.5.0", "CURRENT_PROJECT_VERSION": "1",
     # Debug builds would otherwise put the code into a "debug dylib", where -stack_size is not allowed.
     "ENABLE_DEBUG_DYLIB": "NO",
 }
@@ -180,7 +189,7 @@ proxy = add("proxy/runner", "PBXContainerItemProxy",
             f"containerPortal = {project_id}; proxyType = 1; remoteGlobalIDString = {runner_target}; remoteInfo = Runner;")
 runner_dependency = add("targetdep/runner", "PBXTargetDependency", f"target = {runner_target}; targetProxy = {proxy};")
 
-ide_deps, ide_builds = package_products("ide", ["STalkKit", "STalkUI", "STalkBuilder", "STalkSwiftUIX"])
+ide_deps, ide_builds = package_products("ide", ["STalkKit", "STalkUI", "STalkBuilder", "STalkSwiftUIX", "STalkPackages", "STalkPackagesUI"])
 ide_target = target("ide", "s-talk", "com.apple.product-type.application",
     [sources_phase("ide", ide_sources), frameworks_phase("ide", ide_builds), resources_phase("ide", [ide_icon]),
      script_phase("ide", "Embed the runner and the packaging scripts", IDE_SCRIPT)], ide_deps, "ide",
